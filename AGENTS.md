@@ -6,7 +6,7 @@ Build Shreyas Guha Neogi’s portfolio one owner-authorized phase at a time. Pha
 
 1. State the intended change. Use the smallest coherent implementation for the approved phase.
 2. Run the applicable checks and inspect actual browser output where available. Record the revision, configuration, outcome and gaps. Fix regressions within scope.
-3. Update the progress log and make one focused local Git commit after verification. Start the next phase only on explicit owner instruction.
+3. Update the progress log and commit verified, coherent increments locally. Use the current phase brief for commit scope. Start the next phase only on explicit owner instruction.
 4. Keep Git local. Obtain explicit owner approval before pushing, merging remote branches or deploying. Use free, open-source dependencies and avoid paid services and subscriptions.
 
 ## Content integrity
@@ -15,7 +15,7 @@ Build Shreyas Guha Neogi’s portfolio one owner-authorized phase at a time. Pha
 - Maintain the ignored `private/source-verification-manifest.md` locally. For every public claim candidate record its exact scope, source, status, verification date, limitations and publication eligibility. Use `VERIFIED`, `PARTIAL`, `UNVERIFIED` or `CONFLICT`. **Mark UNVERIFIED rather than claim success.** If the ledger is absent from a fresh checkout, use the public source pointers to reconstruct and verify the entries needed for the change.
 - Render only eligible, verified claims from a curated local dataset. Attribute a published article to its author. A verified account of what an article says supports that wording only. A first-party write-up, a file name, a green badge, an API 200 and a checked-out implementation answer different questions.
 - Pin technical claims to a revision. Distinguish historical experiments, current code, observed live UI, tests present, CI run results and tests run locally. For contested claims, record both sources and the narrow wording permitted. Recheck dated metrics and demo URLs before release. Inspect the landing content and final destination, including sign-in redirects.
-- Use “B.Tech” for the branch-neutral degree. Confirm availability, public résumé, canonical links and named contributions with the owner. Account ownership, fork status and commit activity alone cannot establish sole authorship. Identify specific merged upstream contributions. Label team work, experiments, prototypes and WIP. Exclude tutorials and uncredited forks.
+- Apply the dated owner decisions in `docs/PLAN.md` to owner-controlled facts and publication permissions. Preserve the Phase 0 manifest as the historical evidence record. Use “B.Tech in CSE”, the confirmed availability and the dated 28-repository count. Keep contributions empty. ScopeShield and Ánimas are eligible as writing only. Label historical experiments, team work, prototypes and WIP accurately. Exclude tutorials and uncredited forks.
 - Never invent employers, experience, internships, dates, awards, affiliations, users, impact metrics or capabilities. Avoid seniority claims, streaks, profile-view counters and skill bars. Keep the ScopeShield description informational and avoid presenting it as legal advice.
 
 ## Implementation once authorized
@@ -27,7 +27,9 @@ Build Shreyas Guha Neogi’s portfolio one owner-authorized phase at a time. Pha
 - Keep secrets, private repository contents, personal file locations and unnecessary personal information out of tracked content and public output. Use safe external links, including `rel="noopener noreferrer"` when opening a new tab. Avoid unsafe HTML injection, unnecessary analytics and trackers. The approved public résumé needs its own reviewed export and a narrow ignore exception.
 - Plan Vitest, Playwright, axe-core and GitHub Actions. Document the actual package manager, lockfile and commands when the foundation exists. Use the six target widths in the plan. Record lab configuration and distinguish lab measurements from field data. Do not report an accessibility, test or performance target as achieved until measured.
 
-## Commands available in Phase 0
+## Verification commands
+
+Use Node 24.19.0, npm 11.17.0 and `npm ci`. The supported commands are `npm run dev`, `npm run preview`, `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run build`, `npm run test:e2e` and `npm run check`. Build before using preview or browser tests. See the [runtime guide](README.md) for browser setup, version constraints and screenshot capture. The intended public artifact is `out/`.
 
 | Command | What it checks |
 | --- | --- |
@@ -37,4 +39,4 @@ Build Shreyas Guha Neogi’s portfolio one owner-authorized phase at a time. Pha
 | `git ls-files` | Tracked-file inventory |
 | `git status --short` | Outstanding working-tree changes |
 
-Application, test, lint, build and deployment commands have not been created. Add only commands that work through the repository’s normal entry points.
+Keep private snapshots outside the served export. Keep GitHub statistics in the dated local catalog. Use the owner-selected Skardela destination and LinkedIn URL. Leave the résumé slot withheld until a separate public file is approved.
