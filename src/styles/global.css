@@ -180,3 +180,30 @@ a svg { flex: none; }
   .action, .menu-glyph { border: 1px solid ButtonText; }
   .status-dot { background: CanvasText; }
 }
+
+.practice-band, .flow-plate { color: var(--ink); background: var(--surface); }
+.home-work h2, .practice-band h2, .dispatches h2, .study-evidence h2 { font-size: var(--section-type); line-height: 1.08; letter-spacing: -.05em; margin-block: .7rem 1.3rem; }
+.home-work h3 { font-size: var(--project-type); }
+.practice-band, .dispatches { padding-block: var(--section-space); }
+.practice-band .index-row { border: 0; }
+.dispatches { display: grid; gap: 3rem; }
+.dispatches p, .role-note { margin-block: .75rem; }
+.flow-plate { padding: clamp(1.1rem,4vw,3.5rem); margin-bottom: var(--section-space); }
+.flow-steps { display: grid; gap: 1rem; }
+.flow-steps div { border-top: 2px solid var(--signal); padding-block: 1rem; }
+.flow-steps strong { display: block; font: 500 var(--project-type)/1.05 var(--display); margin-top: .7rem; }
+.flow-plate figcaption { border-top: 1px solid var(--control-edge); padding-top: 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+.study .index-row .text-link { margin-top: .75rem; }
+.study-evidence table { border-collapse: collapse; width: 100%; text-align: left; font-size: var(--caption-type); }
+.study-evidence td, .study-evidence th { border-top: 1px solid var(--divider); padding: .7rem .4rem; overflow-wrap: anywhere; }
+.study-evidence td a { text-decoration: underline; }
+@media (min-width: 48rem) {
+  .dispatches { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .flow-steps { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+
+.flow-steps div { position: relative; }
+.flow-steps div:not(:last-child)::after { content: "↓"; position: absolute; right: 0; top: .65rem; color: var(--signal); }
+@media (min-width: 48rem) {
+  .flow-steps div:not(:last-child)::after { content: "→"; }
+}

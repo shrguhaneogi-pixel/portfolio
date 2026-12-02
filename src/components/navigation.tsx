@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useRef, type KeyboardEvent } from "react";
-import { navigation } from "@/content/portfolio";
+import { navigation } from "@/content/navigation";
 import { Arrow } from "./ui";
 
 type ResumeLink = { label: string; href: string };
@@ -29,7 +29,7 @@ export function Navigation({ resume }: { resume?: ResumeLink }) {
       <ul className="nav-items">
         {navigation.map(({ href, label }) => (
           <li key={href}>
-            <a href={href} aria-current={path.replace(/\/$/, "") === href.slice(0, -1) ? "page" : undefined} onClick={mobile ? close : undefined}>{label}</a>
+            <a href={href} aria-current={path.replace(/\/$/, "") === href.slice(0, -1) ? "page" : path.startsWith(href) ? "location" : undefined} onClick={mobile ? close : undefined}>{label}</a>
           </li>
         ))}
         {resume && <li><a href={resume.href} onClick={mobile ? close : undefined}>{resume.label}</a></li>}
