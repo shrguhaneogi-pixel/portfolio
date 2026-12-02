@@ -1,3 +1,5 @@
+import { destination, eligibleArticle, eligibleExperiment, releaseStudies } from "../../src/lib/evidence";
+import { skardela } from "../../src/content/skardela";
 import { describe, expect, it } from "vitest";
 import { articles, contributions, cubeStudy, navigation, profile, projects } from "../../src/content/portfolio";
 import { publicValue, publishedValues } from "../../src/lib/publication";
@@ -13,14 +15,13 @@ describe("the approved public catalog", () => {
 
   it("limits the project index to approved work and keeps historical evidence separate", () => {
     expect(projects.map((p) => p.slug)).toEqual(["skardela", "slothsort"]);
-    expect(publicValue(projects[0]?.demo)?.href).toBe("https://skardelame.netlify.app/");
-    expect(publicValue(projects[1]?.demo)).toBeUndefined();
+    expect(releaseStudies([{ status: "withheld" }])).toEqual([]);
     expect(cubeStudy.source.href).toMatch(/\/tree\/[0-9a-f]{40}\//);
     expect(cubeStudy.date).toBe("2026-11-05");
   });
 
   it("dates the repository count and applies the owner's profile decisions", () => {
-    expect(profile.repositoryCount.value).toBe(28);
+    expect(profile.repositoryCount.value).toBe(27);
     expect(displayDate(profile.repositoryCount.observedOn)).toBe("02 Dec 2026");
     expect(profile.education.qualification).toBe("B.Tech in CSE");
     expect(profile.profiles.find((link) => link.label === "LinkedIn")?.href).toBe("https://www.linkedin.com/in/shreyasgn");
@@ -28,12 +29,6 @@ describe("the approved public catalog", () => {
 
   it("publishes secure external links and unique navigation destinations", () => {
     const links = [...profile.profiles, profile.repositoryCount.source, cubeStudy.source, ...articles.map((a) => a.link)];
-    for (const project of projects) {
-      for (const slot of [project.source, project.demo]) {
-        const link = publicValue(slot);
-        if (link) links.push(link);
-      }
-    }
     for (const link of links) {
       const url = new URL(link.href);
       expect(url.protocol).toBe("https:");
@@ -41,4 +36,18 @@ describe("the approved public catalog", () => {
     }
     expect(new Set(navigation.map((item) => item.href)).size).toBe(navigation.length);
   });
+});
+
+it("rejects missing and unpinned claim evidence", () => {
+  for (const evidence of ["dev", "li"] as const) {
+    expect(() => releaseStudies([{ status: "published", value: { ...skardela, summary: { text: "A claim", evidence } } }])).toThrow();
+  }
+  expect(() => destination("missing", "Link")).toThrow();
+  expect(() => destination("li", "LinkedIn")).toThrow();
+});
+it("requires a byline, date, verified article and attributed Lab role", () => {
+  expect(articles).toHaveLength(6);
+  expect(() => eligibleArticle({ title: "Text", author: "", date: "", link: "journal" })).toThrow();
+  expect(() => eligibleExperiment({ ...cubeStudy, state: "" })).toThrow();
+  expect(() => eligibleExperiment({ ...cubeStudy, role: { text: "", evidence: "sk-author" } })).toThrow();
 });

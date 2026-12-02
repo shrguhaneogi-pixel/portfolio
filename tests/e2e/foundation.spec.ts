@@ -2,10 +2,12 @@ import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { navigation } from "../../src/content/portfolio";
+import registry from "../../src/content/destinations.json";
+import { navigation, profile, projects } from "../../src/content/portfolio";
 
 const destinations = [
   { path: "/", heading: "Shreyas Guha Neogi" },
+  ...projects.map((p) => ({ path: `/work/${p.slug}/`, heading: p.name })),
   { path: "/work/", heading: "Selected work" },
   { path: "/about/", heading: "About Shreyas" },
   { path: "/lab/", heading: "Engineering studies" },
@@ -54,8 +56,11 @@ test("the Work index renders only the approved source and demo controls", async 
   await page.goto("/work/");
   const rows = page.locator("main li");
   await expect(rows).toHaveCount(2);
-  await expect(rows.filter({ hasText: "Skardela" }).getByRole("link", { name: "Open Skardela" })).toHaveAttribute("href", "https://skardelame.netlify.app/");
-  await expect(rows.filter({ hasText: "SlothSort" }).getByRole("link")).toHaveCount(1);
+  for (const study of projects) {
+    const row = rows.filter({ hasText: study.name });
+    await expect(row.getByRole("link", { name: "Read " + study.name })).toHaveAttribute("href", `/work/${study.slug}/`);
+    await expect(row.getByRole("link", { name: "Contribution commit" })).toBeVisible();
+  }
 });
 
 test("keyboard users can skip the header", async ({ page }) => {
@@ -89,8 +94,11 @@ test("mobile disclosure opens with the keyboard, dismisses with Escape and follo
   await menu.getByRole("link", { name: "Writing", exact: true }).click();
   await expect(page).toHaveURL(/\/writing\/$/);
   await expect(menu).toHaveJSProperty("open", false);
-  await trigger.click();
-  await menu.getByRole("link", { name: "Contact" }).click();
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  for (let i = 0; i <= navigation.length; i++) await page.keyboard.press("Tab");
+  await expect(menu.getByRole("link", { name: "Contact" })).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(page.locator("#contact")).toBeFocused();
 });
 
@@ -134,6 +142,12 @@ test("reduced motion preserves content and immediate feedback", async ({ page })
 for (const width of [360, 390, 768, 1024, 1440, 1920]) {
   test(`shell fits at ${width}px with loaded local fonts`, async ({ page }) => {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 900 });
+    const failures: string[] = [];
+    page.on("request", (req) => {
+      if (new URL(req.url()).origin !== "http://127.0.0.1:" + (process.env.PORTFOLIO_TEST_PORT ?? "4187")) failures.push(req.url());
+    });
+    page.on("response", (res) => { if (res.status() >= 400) failures.push(res.url()); });
+    page.on("pageerror", (error) => failures.push(error.message));
     for (const { path } of destinations) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
@@ -150,11 +164,37 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
         };
       });
       expect(bounds, path).toEqual({ overflow: 0, clipped: false, fonts: true });
-      if (path === "/" && process.env.PORTFOLIO_CAPTURE === "1" && [390, 768, 1440].includes(width)) {
-        const directory = join("private", "evidence", "phase-1");
+      if ((path === "/" || path.startsWith("/work/") && path !== "/work/") && process.env.PORTFOLIO_CAPTURE === "1" && [390, 768, 1440].includes(width)) {
+        const directory = join("private", "evidence", "phase-2");
         await mkdir(directory, { recursive: true });
-        await page.screenshot({ path: join(directory, `home-${width}.png`), fullPage: true, animations: "disabled" });
+        await page.screenshot({ path: join(directory, `${path.split("/").filter(Boolean).at(-1) ?? "home"}-${width}.png`), fullPage: true, animations: "disabled" });
       }
     }
+    expect(failures).toEqual([]);
   });
 }
+
+test("each rendered link opens an approved destination or a complete local document", async ({ page, request, baseURL }) => {
+  const checked = new Set<string>();
+  const allowed = new Set(Object.values(registry).map((entry) => entry.href));
+  for (const path of [...destinations.map((item) => item.path), "/missing-page/"]) {
+    await page.goto(path);
+    await expect(page.locator("h1")).toHaveCount(1);
+    for (const role of ["main", "banner", "contentinfo"] as const) await expect(page.getByRole(role)).toHaveCount(1);
+    for (const href of await page.locator("a").evaluateAll((links) => links.map((a) => new URL(a.getAttribute("href")!, document.baseURI).href))) {
+      const url = new URL(href);
+      if (url.protocol === "mailto:") expect(href).toBe("mailto:" + profile.email);
+      else if (url.origin !== baseURL) expect(allowed.has(href), href).toBe(true);
+      else {
+        if (url.hash) await expect(page.locator(url.hash)).toHaveCount(1);
+        else if (!checked.has(url.pathname)) {
+          const response = await request.get(url.pathname);
+          expect(response.status()).toBe(200);
+          expect(await response.text()).toMatch(/<main[ >]/);
+          checked.add(url.pathname);
+        }
+      }
+    }
+  }
+  for (const slug of ["animas", "scopeshield"]) expect((await request.get("/work/" + slug + "/")).status()).toBe(404);
+});
