@@ -34,7 +34,9 @@ Each case study opens with a real capture or labeled diagram and a short descrip
 
 **Accept when** all approved routes work locally, every statement maps to eligible evidence or a subsequent owner decision, and every link opens its intended destination. Verify contact and any approved public résumé via keyboard. For missing public source, role or version evidence, hold the affected case study from release and record the missing item. A verified writing link can appear independently. Use ordinary document navigation without WebGL or client animation.
 
-## Phase 3 · Original visuals and editorial refinement
+**Phase 2 gate: READY.** Delivery includes both revision-pinned studies, seven public pages and a custom 404. The [verification log](PROGRESS.md) records the release gate and the [owner checklist](OWNER_CHECKLIST.md) records future publication inputs.
+
+## Phase 3 · Proposed original visuals and editorial refinement
 
 Capture authorized project builds with synthetic data. Caption the revision, action and result. Where a build is unavailable, draw an original architecture illustration of supported behavior. Add project-specific accents, responsive image sizes, page titles and the original social identity.
 
@@ -66,7 +68,7 @@ Prepare reviewed résumé access, per-page metadata and Open Graph images, sitem
 | Résumé | Preserve the original privately. Support a link in the data model. Keep the control absent until a separate public PDF is approved. No résumé subpage. |
 | Skardela | The owner selects `https://skardelame.netlify.app/`. Describe the current six-face CSS selector and the dated WebGL2 cube separately. |
 | ScopeShield and Ánimas | Article links only. Exclude project records, case-study routes, demos and disputed implementation details. |
-| Repository count | Feature the observed 28 in a local GitHub card, dated 2 December 2026 and linked to the owner’s public repositories. |
+| Repository count | Feature the dated GitHub snapshot and refresh it at each verification. The Phase 2 account and owner-list checks both returned 27 on 2 December 2026. |
 | Contribution and Lab credits | Keep the public contribution collection empty until the owner provides information. Wider team credits and permission to feature other Lab candidates remain pending. |
 | LinkedIn | Use the owner’s `https://www.linkedin.com/in/shreyasgn` as a contact destination only. |
 | Production domain | Hold portfolio canonical URLs and production-specific SEO until the owner supplies a domain. |

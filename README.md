@@ -1,6 +1,6 @@
 # Engineering Atelier
 
-Shreyas Guha Neogi’s static portfolio foundation. The homepage introduces the developer, links to current work and dates the GitHub repository count. Work, About, Lab and Writing are small, independently readable pages. The Lab entry links a historical cube revision. The Work entry opens the owner-selected current Skardela site.
+The static portfolio includes the homepage, Work, About, Lab, Writing and two revision-pinned case studies. The build validates public evidence and links. Internal navigation loads complete HTML documents.
 
 ## Run locally
 
@@ -12,12 +12,12 @@ Use Node **24.19.0** (24.x LTS) and npm **11.17.0**. From the repository root ru
 | `npm run typecheck` | Generate App Router types and run strict TypeScript |
 | `npm run lint` | ESLint with a zero-warning budget |
 | `npm run test:unit` | Vitest checks for publication eligibility, data and links |
-| `npm run build` | Production static export in `out/` |
+| `npm run build` | Production static export in `out/` and public link verification |
 | `npm run preview` | Serve the export on `127.0.0.1:4173` with the branded HTTP 404 |
 | `npm run test:e2e` | Start an isolated static preview and exercise it with Playwright and axe. Build first. The default test port is 4187, configurable with `PORTFOLIO_TEST_PORT`. |
 | `npm run check` | Typecheck, lint, unit tests, production build and browser tests in sequence |
 
-For representative local screenshots, set the environment variable `PORTFOLIO_CAPTURE=1` for the browser tests. The three homepage captures go into `private/evidence/phase-1/`. An installed Chrome channel can be selected with `PLAYWRIGHT_CHANNEL=chrome`.
+For representative local screenshots, set the environment variable `PORTFOLIO_CAPTURE=1` for the browser tests. Home and both case studies are captured at 390, 768 and 1440 px under `private/evidence/phase-2/`. An installed Chrome channel can be selected with `PLAYWRIGHT_CHANNEL=chrome`.
 
 ## Versions and compatibility
 

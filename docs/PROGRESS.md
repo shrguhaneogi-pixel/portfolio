@@ -59,3 +59,84 @@ Browser inspection led to three corrections. The home link now includes its visi
 The decision register in [the plan](PLAN.md) controls education, availability, Skardela’s live URL, the 28-repository snapshot, the LinkedIn destination and article-only mentions. The contribution collection is empty. A reviewed public résumé, production domain and further project or team credits still require owner input. Recheck dated facts before release.
 
 Full WCAG conformance, assistive-technology and physical-device testing, Firefox/WebKit, Lighthouse, field Web Vitals and execution of the remote CI workflow are **UNVERIFIED**. Work and contact are available through the static shell. Phase 2, when authorized, will complete the editorial homepage and indexes and add evidence-backed Skardela and SlothSort case studies. All Phase 1 work remained local.
+
+
+## 2026-12-02 · Phase 2 · Static portfolio and case studies
+
+Work began on clean main at 0f54c08. The dependency lock and licensed fonts are unchanged. The seven pages now include two statically generated case studies. The custom 404 shares the same navigation. An explicit list of released studies drives the Work index, homepage and static route generation. The build checks claim evidence and inspects external anchors in the exported HTML. The site fetches its public content at build time from checked-in files.
+
+### Sources and publication decisions
+
+| Subject | Inspected evidence and publication scope |
+| --- | --- |
+| Skardela | Cloned public history. Read the README, source layout, daily selection, rotation implementation, keyboard controls and selector tests at c95a11668cd6f8fb023a2f41e58fac4d2b51fd57. The current feature is a six-face CSS puzzle selector. The public Netlify site record’s published commit matched that SHA and the live page identified itself as Skardela. [Deployment metadata](https://api.netlify.com/api/v1/sites/skardelame.netlify.app) |
+| Historical cube | At 6830659ead18080d84eefb66a0c70bd3d21318fa, the November 5 source separates raycast picking, rendering and spring state. The earlier d47de86fbc1fbf5587fb7800f6074e12a780311a commit attributes the cube interface and its implementation to Shreyas. The Lab lists this historical experiment with his role. |
+| SlothSort | Cloned public history. Read README, classifier, planner, executor and executor tests at cc2596ad7b205fb433be303325f247a85137fd78. Commit 9a286c4b2514d53d1144e40cb72467396ff425e3 adds the executor, UI integration and tests. The case links the local setup. Both studies describe the upstream test files that were inspected. |
+| Public profile and count | Profile, education, availability, contact and editorial positioning follow the Phase 1 decision register and accepted inventory. Both the [public account API](https://api.github.com/users/shrguhaneogi-pixel) and its [owner listing](https://api.github.com/users/shrguhaneogi-pixel/repos?type=owner&per_page=100) returned 27 repositories including forks on the build date. This supersedes the earlier observation of 28 on the same date. |
+| Writing | All six fetched DEV pages supplied matching headline, author and publication date in their structured metadata and the [author index](https://dev.to/api/articles?username=crimsoncodie09&per_page=100). Display titles retain the original wording with trailing Markdown removed. |
+| Home and About | GitHub and the owner’s profile decisions support the credibility strip. The engineering philosophy is owner-supplied copy. The applied AI and reliability examples refer to SlothSort’s classifier and executor. Interactive web refers to the Skardela selector tests. The two opening figures are original, labeled process diagrams with source links. |
+
+### External link check
+
+Signed-out GET requests on 2 December 2026. LinkedIn’s 999 response is an access restriction. Its URL is retained under the explicit owner contact decision. Source links below point to the files, commits or published pages inspected.
+
+| Destination | HTTP |
+| --- | --- |
+| [GitHub profile](https://github.com/shrguhaneogi-pixel) | 200 |
+| [DEV profile](https://dev.to/crimsoncodie09) | 200 |
+| [LinkedIn profile](https://www.linkedin.com/in/shreyasgn) | 999 |
+| [GitHub repository listing](https://github.com/shrguhaneogi-pixel?tab=repositories) | 200 |
+| [Current face selection](https://github.com/shrguhaneogi-pixel/skardela/blob/c95a11668cd6f8fb023a2f41e58fac4d2b51fd57/src/app/pages/home/useCubeRotation.ts) | 200 |
+| [Keyboard controls](https://github.com/shrguhaneogi-pixel/skardela/blob/c95a11668cd6f8fb023a2f41e58fac4d2b51fd57/src/app/pages/home/SculptureControls.tsx) | 200 |
+| [Daily selection](https://github.com/shrguhaneogi-pixel/skardela/blob/c95a11668cd6f8fb023a2f41e58fac4d2b51fd57/src/app/daily.ts) | 200 |
+| [Selector tests](https://github.com/shrguhaneogi-pixel/skardela/blob/c95a11668cd6f8fb023a2f41e58fac4d2b51fd57/src/app/pages/home/PuzzleSculpture.test.tsx) | 200 |
+| [Cube contribution](https://github.com/shrguhaneogi-pixel/skardela/commit/d47de86fbc1fbf5587fb7800f6074e12a780311a) | 200 |
+| [Historical cube](https://github.com/shrguhaneogi-pixel/skardela/tree/6830659ead18080d84eefb66a0c70bd3d21318fa/src/shared/rubiks-3d) | 200 |
+| [Skardela revision](https://github.com/shrguhaneogi-pixel/skardela/tree/c95a11668cd6f8fb023a2f41e58fac4d2b51fd57) | 200 |
+| [Destination planning](https://github.com/shrguhaneogi-pixel/SlothSort/blob/cc2596ad7b205fb433be303325f247a85137fd78/slothsort/planner.py) | 200 |
+| [Move execution](https://github.com/shrguhaneogi-pixel/SlothSort/blob/cc2596ad7b205fb433be303325f247a85137fd78/slothsort/executor.py) | 200 |
+| [Classification prompt](https://github.com/shrguhaneogi-pixel/SlothSort/blob/cc2596ad7b205fb433be303325f247a85137fd78/slothsort/classifier.py) | 200 |
+| [Filesystem tests](https://github.com/shrguhaneogi-pixel/SlothSort/tree/cc2596ad7b205fb433be303325f247a85137fd78/tests) | 200 |
+| [Executor contribution](https://github.com/shrguhaneogi-pixel/SlothSort/commit/9a286c4b2514d53d1144e40cb72467396ff425e3) | 200 |
+| [Local setup](https://github.com/shrguhaneogi-pixel/SlothSort/blob/cc2596ad7b205fb433be303325f247a85137fd78/README.md) | 200 |
+| [SlothSort revision](https://github.com/shrguhaneogi-pixel/SlothSort/tree/cc2596ad7b205fb433be303325f247a85137fd78) | 200 |
+| [Animas article](https://dev.to/crimsoncodie09/animas-mourning-the-dead-1hmn) | 200 |
+| [SlothSort article](https://dev.to/crimsoncodie09/slothsort-messy-files-to-calm-folders-3ei9) | 200 |
+| [ScopeShield article](https://dev.to/crimsoncodie09/scopeshield-the-open-source-scope-creep-detector-for-freelancers-32l6) | 200 |
+| [TerraScout article](https://dev.to/crimsoncodie09/terrascout-offline-nature-quest-1en6) | 200 |
+| [Journaling article](https://dev.to/crimsoncodie09/localhost-journaling-with-gemma-59f9) | 200 |
+| [Memory article](https://dev.to/crimsoncodie09/future-of-ai-better-memory-over-reasoning-1h2l) | 200 |
+| [Current Skardela deployment](https://skardelame.netlify.app/) | 200 |
+
+### Verification gate · READY
+
+| Sequence | Result on the final implementation |
+| --- | --- |
+| npm ci --strict-peer-deps --no-audit --no-fund | Installed 227 packages from the existing lockfile. |
+| npm run typecheck | App Router type generation and strict TypeScript passed. |
+| npm run lint | Passed with zero warnings. |
+| npm run test:unit | Six tests passed, including missing evidence, held studies, byline requirements, Lab eligibility and link verification. |
+| npm run build | Seven complete public pages and the custom 404 exported. HTML anchor validation passed. |
+| npm run test:e2e | Fourteen Chromium tests passed on the static loopback preview. |
+| npm run check | The aggregate sequence passed, including a second production build, six unit tests and fourteen browser tests. |
+
+| Viewport width | Pages tested | Geometry, navigation and runtime | Private full-page captures |
+| --- | --- | --- | --- |
+| 360 px | Seven | Passed | — |
+| 390 px | Seven | Passed | Home, Skardela, SlothSort |
+| 768 px | Seven | Passed | Home, Skardela, SlothSort |
+| 1024 px | Seven | Passed | — |
+| 1440 px | Seven | Passed | Home, Skardela, SlothSort |
+| 1920 px | Seven | Passed | — |
+
+Every public route and the 404 had one primary heading, main, banner and content-info landmark. All tested internal page links returned complete HTML, fragment targets existed and every outbound HTTP link matched the catalog. Keyboard activation reached contact, the skip link moved focus to main, and Escape restored focus to the mobile disclosure. The résumé control was absent. The reduced-motion check and JavaScript-disabled navigation passed. Across all six widths there was no horizontal overflow, clipped header link, unexpected HTTP error or external runtime request.
+
+Axe found zero violations under the configured WCAG A/AA tests across the seven routes, the 404 and the expanded mobile menu. The initial pass detected low contrast in the homepage Lab and Writing strip. Applying the paper background restored contrast and the checks passed. Nine full-page screenshots are held under private/evidence/phase-2, named for the page and viewport width. The two diagrams, mobile header and introductory content were also reviewed visually.
+
+The original résumé, private ledger and 26 reference screenshots matched the pre-work and Phase 1 fingerprints. All 61 export files were checked against the entire private directory by digest and scanned for research markers, local paths, PDF copies and common credential signatures. The export contained the three expected font files and license notices. Git excludes private evidence and generated files.
+
+**Held items.** Both case studies passed the release criteria. Unconfirmed learning outcomes, public résumé, contribution entries, additional team credits and the production domain remain withheld. The [owner checklist](OWNER_CHECKLIST.md) identifies the input required for each.
+
+**UNVERIFIED.** Full WCAG conformance, screen readers, physical devices, Firefox and WebKit, Lighthouse, field Web Vitals and remote CI execution. Upstream project test suites and live SlothSort inference were not run as part of this portfolio gate.
+
+**Next phase.** Subject to separate approval, refine the two case-study opening visuals with revision-matched captures or more detailed original diagrams. Review their captions, alt text, responsive image sizes and source attribution. All Phase 2 commits are local.
