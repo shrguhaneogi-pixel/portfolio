@@ -1,0 +1,152 @@
+{
+  "gh": {
+    "href": "https://github.com/shrguhaneogi-pixel",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "dev": {
+    "href": "https://dev.to/crimsoncodie09",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "li": {
+    "href": "https://www.linkedin.com/in/shreyasgn",
+    "status": "owner-contact",
+    "checkedOn": "2026-12-02",
+    "http": 999
+  },
+  "repos": {
+    "href": "https://github.com/shrguhaneogi-pixel?tab=repositories",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sk-selector": {
+    "href": "https://github.com/shrguhaneogi-pixel/skardela/blob/c95a11668cd6f8fb023a2f41e58fac4d2b51fd57/src/app/pages/home/useCubeRotation.ts",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sk-controls": {
+    "href": "https://github.com/shrguhaneogi-pixel/skardela/blob/c95a11668cd6f8fb023a2f41e58fac4d2b51fd57/src/app/pages/home/SculptureControls.tsx",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sk-daily": {
+    "href": "https://github.com/shrguhaneogi-pixel/skardela/blob/c95a11668cd6f8fb023a2f41e58fac4d2b51fd57/src/app/daily.ts",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sk-tests": {
+    "href": "https://github.com/shrguhaneogi-pixel/skardela/blob/c95a11668cd6f8fb023a2f41e58fac4d2b51fd57/src/app/pages/home/PuzzleSculpture.test.tsx",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sk-author": {
+    "href": "https://github.com/shrguhaneogi-pixel/skardela/commit/d47de86fbc1fbf5587fb7800f6074e12a780311a",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sk-old": {
+    "href": "https://github.com/shrguhaneogi-pixel/skardela/tree/6830659ead18080d84eefb66a0c70bd3d21318fa/src/shared/rubiks-3d",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sk-rev": {
+    "href": "https://github.com/shrguhaneogi-pixel/skardela/tree/c95a11668cd6f8fb023a2f41e58fac4d2b51fd57",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sl-plan": {
+    "href": "https://github.com/shrguhaneogi-pixel/SlothSort/blob/cc2596ad7b205fb433be303325f247a85137fd78/slothsort/planner.py",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sl-exec": {
+    "href": "https://github.com/shrguhaneogi-pixel/SlothSort/blob/cc2596ad7b205fb433be303325f247a85137fd78/slothsort/executor.py",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sl-class": {
+    "href": "https://github.com/shrguhaneogi-pixel/SlothSort/blob/cc2596ad7b205fb433be303325f247a85137fd78/slothsort/classifier.py",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sl-tests": {
+    "href": "https://github.com/shrguhaneogi-pixel/SlothSort/tree/cc2596ad7b205fb433be303325f247a85137fd78/tests",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sl-author": {
+    "href": "https://github.com/shrguhaneogi-pixel/SlothSort/commit/9a286c4b2514d53d1144e40cb72467396ff425e3",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sl-readme": {
+    "href": "https://github.com/shrguhaneogi-pixel/SlothSort/blob/cc2596ad7b205fb433be303325f247a85137fd78/README.md",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sl-rev": {
+    "href": "https://github.com/shrguhaneogi-pixel/SlothSort/tree/cc2596ad7b205fb433be303325f247a85137fd78",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "an-article": {
+    "href": "https://dev.to/crimsoncodie09/animas-mourning-the-dead-1hmn",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sl-article": {
+    "href": "https://dev.to/crimsoncodie09/slothsort-messy-files-to-calm-folders-3ei9",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "scope-article": {
+    "href": "https://dev.to/crimsoncodie09/scopeshield-the-open-source-scope-creep-detector-for-freelancers-32l6",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "terra": {
+    "href": "https://dev.to/crimsoncodie09/terrascout-offline-nature-quest-1en6",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "journal": {
+    "href": "https://dev.to/crimsoncodie09/localhost-journaling-with-gemma-59f9",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "memory": {
+    "href": "https://dev.to/crimsoncodie09/future-of-ai-better-memory-over-reasoning-1h2l",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  },
+  "sk-live": {
+    "href": "https://skardelame.netlify.app/",
+    "status": "verified",
+    "checkedOn": "2026-12-02",
+    "http": 200
+  }
+}
