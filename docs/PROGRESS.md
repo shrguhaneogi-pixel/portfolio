@@ -249,3 +249,11 @@ The project had acquired a Git link and a newer production deployment before thi
 | Production privacy probes | Seven signed-out probes for private research, source, Git, environment files and the original résumé path returned 404. |
 
 **UNVERIFIED.** Exact hosted Node and npm patches, the new preset on a live preview, remote CI, physical devices, Safari, Firefox, screen readers and field performance. The Windows system install retains its original Node version. Local verification used the side-by-side Node 26 distribution.
+
+## 2026-12-04 · Phase 4 · Recovery checkpoint
+
+Resumed from clean implementation baseline `cb2da04` on `main` with the creative direction draft and ignored browser evidence recovered. The earlier run rendered three sculpture prototypes. The Chrome comparison is in the ignored Phase 4 evidence folder under `core-prototypes/comparison.png`. Chose the cutaway laminations for its silhouette and addressable layers. The exhibits had concepts and the research had a browser driver. No Phase 4 application code was present at recovery.
+
+The baseline audit verified the accepted résumé, manifest and 26 reference-screen fingerprints and all 71 export files. The official Node release index still listed Node 26.14.0 with npm 11.21.3 as the latest Node 26 LTS. The signed-out production homepage returned the pre-existing Vercel HTTP 404 at recovery.
+
+Next incomplete milestone is the interactive four-state sculpture in the oversized homepage composition. Then verify the exhibition interactions, Lab, global motion and responsive and privacy gates.
