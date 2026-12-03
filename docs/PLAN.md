@@ -48,6 +48,12 @@ The 3 December owner decision authorizes a local editorial pass across Home, Wor
 
 **Local gate READY, 3 December 2026.** The 24 responsive evidence captures, seven unit tests, 15 Chromium tests, full export scan and read-only production comparison cover the approved scope. The visual assessment and component-level measurements are in the [visual audit](PHASE_3_VISUAL_AUDIT.md) and [progress log](PROGRESS.md).
 
+## Phase 3.5 · Runtime and infrastructure alignment
+
+Use the exact Node 26 LTS release in `.nvmrc` and its bundled npm in local development and verification. Run the complete suite from the existing lockfile. Keep source builds on the Next.js static-export preset and preserve the prebuilt routing contract. Verify the live deployment independently from the local build.
+
+The commit that records the [Phase 3.5 verification](PROGRESS.md#2026-12-03--phase-35--runtime-and-infrastructure) is the local baseline for Phase 4. Production currently points to a separate Git-built artifact with a routing failure. Production remediation and Phase 4 require separate owner authorization.
+
 ## Phase 4 · Proposed motion and Computational Core
 
 After separate approval, use the masthead figure's existing footprint for an optional four-part study. Start with SVG/CSS and ordinary DOM controls for Interface, Intelligence, Privacy and Reliability. Link only to eligible cases or writing. Exercise keyboard, touch and reduced motion first. Consider a single lazy 3D enhancement only after recording its cost, fallback behavior and resource disposal.

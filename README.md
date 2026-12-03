@@ -4,7 +4,7 @@ The static portfolio includes the homepage, Work, About, Lab, Writing and two re
 
 ## Run locally
 
-Use Node **24.19.0** (24.x LTS) and npm **11.17.0**. From the repository root run `npm ci`. The lockfile pins the complete dependency tree. Install the matching local test browser once with `npx playwright install chromium`. The Linux workflow also installs Chromium’s OS dependencies.
+Use Node **26.14.0** (26.x LTS) and its bundled npm **11.21.3**. Select the version in `.nvmrc` with a local Node version manager or use the official Node distribution. From the repository root run `npm ci --engine-strict --strict-peer-deps --no-audit --no-fund`. The lockfile pins the complete dependency tree. Install the matching local test browser once with `npx playwright install chromium`. The Linux workflow also installs Chromium’s OS dependencies.
 
 | Command | Result |
 | --- | --- |
@@ -21,15 +21,15 @@ For representative local screenshots, set the environment variable `PORTFOLIO_CA
 
 ## Versions and compatibility
 
-Versions selected on 2 December 2026. Package engines and peer ranges were checked against the public npm registry. The final lock was resolved with strict peer dependencies.
+The runtime was verified on 3 December 2026 against the application and tooling versions already pinned in the lockfile.
 
 | Layer | Exact versions and constraints |
 | --- | --- |
-| Runtime | Node 24.19.0, npm 11.17.0. The Node 24 LTS line is supported by Vercel. [Node releases](https://nodejs.org/en/about/previous-releases) · [Vercel Node versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) |
+| Runtime | Node 26.14.0 LTS and its bundled npm 11.21.3. CI reads `.nvmrc` and checks the bundled npm against `packageManager`. Vercel selects the supported 26.x runtime line from `engines.node` and rolls out patch releases on its own schedule. [Node release](https://nodejs.org/en/blog/release/v26.14.0) · [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/) · [Vercel Node versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) |
 | Rendering | Next.js 16.4.6, React and React DOM 19.3.1. Next requires Node ≥20.9 and accepts React 19. Static export uses `output: "export"`. [Next installation](https://nextjs.org/docs/app/getting-started/installation) · [Static export](https://nextjs.org/docs/app/guides/static-exports) |
-| Types and lint | TypeScript 6.0.3, ESLint 10.16.0, typescript-eslint 8.74.0, Next lint plugin 16.4.6 and React Hooks plugin 7.1.1. The TypeScript parser supports <6.1. The official Next plugin works directly in flat config, avoiding the full preset’s ESLint 9-only peer dependencies. [Next lint configuration](https://nextjs.org/docs/app/api-reference/config/eslint) · [TypeScript ESLint compatibility](https://typescript-eslint.io/users/dependency-versions) |
+| Types and lint | TypeScript 6.0.3, ESLint 10.16.0, typescript-eslint 8.74.0, Next lint plugin 16.4.6 and React Hooks plugin 7.1.1. The TypeScript parser supports <6.1. The official Next plugin works directly in flat config, avoiding the full preset’s ESLint 9-only peer dependencies. The existing Node 24 type declarations continue to check the app’s current Node APIs. [Next lint configuration](https://nextjs.org/docs/app/api-reference/config/eslint) · [TypeScript ESLint compatibility](https://typescript-eslint.io/users/dependency-versions) |
 | Styles | Tailwind CSS and its PostCSS plugin 4.3.5, PostCSS 8.5.34. Source discovery is limited to app and component directories. [Tailwind integration](https://tailwindcss.com/docs/installation/framework-guides/nextjs) |
-| Verification | Vitest 5.1.2, Playwright Test 1.65.2, axe Playwright adapter 4.14.1. Vitest supports Node 24. The axe adapter requires Node ≥22.12. [Vitest](https://vitest.dev/guide/) · [Playwright](https://playwright.dev/docs/intro) · [Accessibility testing](https://playwright.dev/docs/accessibility-testing) |
+| Verification | Vitest 5.1.2, Playwright Test 1.65.2 and axe Playwright adapter 4.14.1 passed on Node 26.14.0. The axe adapter requires Node ≥22.12. [Vitest](https://vitest.dev/guide/) · [Playwright](https://playwright.dev/docs/intro) · [Accessibility testing](https://playwright.dev/docs/accessibility-testing) |
 | Local preview | sirv 3.0.2 serves the built files with a small localhost-only entry point and an explicit 404 response. [sirv](https://github.com/lukeed/sirv/tree/main/packages/sirv) |
 
 ## Source layout
@@ -56,8 +56,10 @@ To add public content, use the current owner decisions in [the plan](docs/PLAN.m
 
 The production origin is recorded in the site metadata and in the [Phase 2.5 verification report](docs/PROGRESS.md). The project uses Vercel Hobby for this personal, non-commercial portfolio. Reconsider the plan if the site becomes commercial. [Vercel Hobby terms](https://vercel.com/docs/plans/hobby)
 
+`vercel.json` selects the Next.js preset for source builds. With the dashboard’s Other preset and default output directory, Vercel served the `public/` assets without the generated HTML. The Next.js preset follows `output: "export"` and its trailing-slash setting. Build commands and output paths use preset defaults. The prebuilt release procedure below continues to use the explicit routing file. [Vercel build settings](https://vercel.com/docs/builds/configure-a-build) · [Next.js static export](https://nextjs.org/docs/app/guides/static-exports)
+
 For a future authorized release, build and audit locally. In an isolated directory, copy only the audited export into `.vercel/output/static/` and copy `vercel.static.json` to `.vercel/output/config.json`. Verify the copied files by checksum. The routing config keeps directory URLs with trailing slashes and serves the branded 404 with HTTP 404 for missing paths.
 
-Use the official CLI help for the installed version. Stage with `vercel deploy --prebuilt --prod --skip-domain --archive=tgz` targeting the existing Hobby project. Verify that candidate on its unique URL. Then use `vercel promote <verified-deployment-id>` to assign the production domain to the same deployment. Recheck the public hostname after promotion. [Vercel CLI deployment guide](https://vercel.com/docs/cli/deploying-from-cli)
+Vercel CLI **68.5.0** was verified with Node 26.14.0. Run it as needed with `npm exec --package=vercel@68.5.0 -- vercel`. Use the official CLI help for the installed version. Stage with `vercel deploy --prebuilt --prod --skip-domain --archive=tgz` targeting the existing Hobby project. Verify that candidate on its unique URL. Then use `vercel promote <verified-deployment-id>` to assign the production domain to the same deployment. Recheck the public hostname after promotion. [Vercel CLI deployment guide](https://vercel.com/docs/cli/deploying-from-cli)
 
-On a later release, if the previous production deployment is eligible on Hobby, use `vercel rollback <previous-production-deployment-id>` and verify the alias and live routes. The initial release has no previous production deployment. If an eligible rollback is unavailable, stage a retained, audited export from a known-good revision and promote that verified candidate. [Instant rollback](https://vercel.com/docs/instant-rollback)
+On a later authorized release, if a known-good previous deployment is eligible on Hobby, use `vercel rollback <verified-deployment-id>` and verify the alias and live routes. If an eligible rollback is unavailable, stage a retained, audited export from a known-good revision and promote that verified candidate. Check the [Phase 3.5 record](docs/PROGRESS.md#2026-12-03--phase-35--runtime-and-infrastructure) for the observed Git-driven production issue before choosing a rollback target. [Instant rollback](https://vercel.com/docs/instant-rollback)

@@ -29,7 +29,7 @@ Build Shreyas Guha Neogi’s portfolio one owner-authorized phase at a time. Pha
 
 ## Verification commands
 
-Use Node 24.19.0, npm 11.17.0 and `npm ci`. The supported commands are `npm run dev`, `npm run preview`, `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run build`, `npm run test:e2e` and `npm run check`. Build before using preview or browser tests. See the [runtime guide](README.md) for browser setup, version constraints and screenshot capture. The intended public artifact is `out/`.
+Use Node 26.14.0 with its bundled npm 11.21.3 and run `npm ci --engine-strict --strict-peer-deps --no-audit --no-fund`. Keep the exact Node release in `.nvmrc`, npm in `packageManager` and the Vercel Node major in `engines.node`. The supported commands are `npm run dev`, `npm run preview`, `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npm run build`, `npm run test:e2e` and `npm run check`. Build before using preview or browser tests. See the [runtime guide](README.md) for browser setup, version constraints and screenshot capture. The intended public artifact is `out/`.
 
 | Command | What it checks |
 | --- | --- |
