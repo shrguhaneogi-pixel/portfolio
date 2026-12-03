@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="238" viewBox="0 0 370 238" fill="none">
+  <g stroke="#515951" stroke-width="1">
+    <path d="m40 161 114 63 173-97m-176 88 0-180" stroke-dasharray="4 5"/>
+    <path d="m76 186 17-10m184-28 16 9"/>
+  </g>
+  <g stroke="#a9b0a2" stroke-width="1.4" stroke-linejoin="round">
+    <path d="m88 91 75 41 91-51v78l-91 51-75-41z" fill="#252a27"/>
+    <path d="m88 91 75 41v78m25-92v78m35-97v77m-110-70v78m25-65v78M88 117l75 41 91-51m-166 36 75 41 91-51"/>
+  </g>
+  <g stroke="#1c2918" stroke-width="1.5" stroke-linejoin="round">
+    <path d="m84 75 82-49 90 45-82 50z" fill="#c4f36b"/>
+    <path d="m84 75 90 46v23l-90-47z" fill="#97aa70"/>
+    <path d="m174 121 82-50v23l-82 50z" fill="#74895c"/>
+    <path d="m112 58 88 47v23m-61-86 89 46v23m-114-20 82-49m-52 64 82-50m-112 36v22m30-7v23"/>
+  </g>
+  <g stroke="#c4f36b" stroke-width="1.5" stroke-linecap="round">
+    <path d="M125 29c-28 0-50 10-56 26m-3-9 2 12 12-4"/>
+  </g>
+  <g stroke="#a4aa9d"><path d="m234 99 32 16h39"/></g>
+  <text x="273" y="108" font-family="monospace" font-size="15" fill="#f2f0e9">90°</text>
+</svg>

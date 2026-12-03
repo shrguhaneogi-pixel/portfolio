@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="350" viewBox="0 0 580 350" fill="none">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <path d="M0 0v6" stroke="#695d45" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <!-- Construction lines locate the file, the review aperture, and the receiving folder. -->
+  <g stroke="#897c60" stroke-width="1" stroke-dasharray="4 5">
+    <path d="M65 266 322 112l207 115M103 280l204-119 169 97M184 124v91m91-147v113m109-77v146"/>
+    <path d="M198 270v32m198-112v48"/>
+  </g>
+  <!-- Open folder, back to front. -->
+  <g stroke="#3e392c" stroke-width="1.8" stroke-linejoin="round">
+    <path d="m174 188 83-48 20 5 45-26 60 34 6 90-111 67-88-44z" fill="#b0a184"/>
+    <path d="m182 199 90 52 115-66 3 58-114 67-87-45z" fill="url(#hatch)"/>
+    <path d="m181 234 97 54 139-80-17 49-121 73-91-52z" fill="#ded4b7"/>
+    <path d="m185 243 92 52 135-78m-134 80 1 33" stroke="#908166" stroke-width="1"/>
+  </g>
+  <!-- The open aperture represents review before execution. -->
+  <path d="m145 171 157-92 112 64-157 92z m44-2 69 40 112-66-69-39z" fill="#555644" fill-rule="evenodd" stroke="#393b30" stroke-width="2" stroke-linejoin="round"/>
+  <path d="m145 171 112 64 157-92v7l-157 92-112-64z" fill="#383b30" stroke="#393b30"/>
+  <path d="m154 170 103 59 148-86" stroke="#d5ceaf" stroke-width="1"/>
+  <!-- A single synthetic file. -->
+  <g stroke="#3e392c" stroke-width="1.6" stroke-linejoin="round">
+    <path d="m153 107 126-73 37 2 61 35-150 87z" fill="#ae9c7b"/>
+    <path d="m151 101 126-73 37 2 61 35-150 87z" fill="#f3ecd8"/>
+    <path d="m277 28 6 20 31-18z" fill="#c3b89a"/>
+    <path d="m181 106 64-37m-50 45 88-51m-75 58 62-36" stroke="#877c62" stroke-width="2.1"/>
+  </g>
+  <g stroke="#504a39" stroke-width="1.2">
+    <path d="M189 78 159 60H86m287 71 35-20h71m-83 148 31 17h53"/>
+    <circle cx="189" cy="78" r="2.4" fill="#504a39"/><circle cx="373" cy="131" r="2.4" fill="#504a39"/><circle cx="396" cy="259" r="2.4" fill="#504a39"/>
+  </g>
+  <g fill="#38382e" font-family="monospace" font-size="16" letter-spacing=".4">
+    <text x="85" y="50">file</text><text x="414" y="101">review</text><text x="425" y="266">move</text>
+  </g>
+</svg>

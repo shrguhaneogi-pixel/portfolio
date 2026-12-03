@@ -1,5 +1,6 @@
 import destinations from "../content/destinations.json";
 import type { ExternalLink } from "../content/types";
+import { openingNotes, type OpeningPlate } from "../content/plates";
 import { publishedValues, type Publication } from "./publication";
 
 export type EvidenceId = keyof typeof destinations;
@@ -23,6 +24,7 @@ export interface Study {
   name: string;
   format: string;
   source: EvidenceId;
+  opening: OpeningPlate;
   summary: Claim;
   diagram: { steps: [string, string, string]; evidence: EvidenceId };
   chapters: Record<Chapter, Claim>;
@@ -42,6 +44,10 @@ export function releaseStudies(entries: readonly Publication<Study>[]) {
       if (!/\/(tree|blob|commit)\/[0-9a-f]{40}\b/.test(href)) throw new Error("Unpinned claim evidence");
     }
     destination(study.diagram.evidence, "Diagram source");
+    const plate = destination(openingNotes[study.opening].evidence, "Opening figure");
+    if (!plate.href.startsWith(revision.replace("/tree/", "/blob/") + "/")) {
+      throw new Error("Opening figure must match the inspected project revision");
+    }
     for (const id of [study.related, study.setup, study.demo]) if (id) destination(id, "Read more");
   }
   return studies;

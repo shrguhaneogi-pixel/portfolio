@@ -5,6 +5,7 @@ export const slothsort: Study = {
   name: "SlothSort",
   format: "Local software",
   source: "sl-rev",
+  opening: "approval",
   summary: { text: "A local file organizer separates a model’s suggestion from the decision to move a file.", evidence: "sl-readme" },
   diagram: { steps: ["Classify filename","Review proposal","Execute approval"], evidence: "sl-readme" },
   chapters: {

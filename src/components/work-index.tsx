@@ -1,17 +1,29 @@
 import { projects } from "@/content/portfolio";
 import { destination } from "@/lib/evidence";
+import { ProjectPlate } from "./plates";
 import { Arrow, Outbound } from "./ui";
 
 export function WorkIndex({ compact = false }: { compact?: boolean }) {
   const Title = compact ? "h3" : "h2";
-  return <ul className="work-list">{projects.map((study) => <li className="index-row" key={study.slug}>
-    <div><p className="meta">{study.format}</p><Title>{study.name}</Title></div>
-    <div><p>{study.summary.text}</p>
-      {!compact && <p className="role-note">{study.chapters["My contribution"].text}</p>}
-      <div className="row-links"><a className="text-link" href={`/work/${study.slug}/`}>Read {study.name}<Arrow /></a>
-        {!compact && study.demo && <Outbound link={destination(study.demo, "Play Skardela")} />}
-        {!compact && study.setup && <Outbound link={destination(study.setup, "Local setup")} />}
-        {!compact && <Outbound link={destination(study.chapters["My contribution"].evidence, "Contribution commit")} />}
-      </div></div>
-  </li>)}</ul>;
+  return (
+    <ul className="work-list">
+      {projects.map((study, index) => (
+        <li className="work-spread editorial-grid" key={study.slug}>
+          <div className="work-description">
+            <p className="meta work-type">{study.format}</p>
+            <Title>{study.name}</Title>
+            <p>{study.summary.text}</p>
+            {!compact && <p className="role-note">{study.chapters["My contribution"].text}</p>}
+            <a className="study-link" href={`/work/${study.slug}/`}>Read {study.name}<Arrow /></a>
+            {!compact && <div className="row-links">
+              {study.demo && <Outbound link={destination(study.demo, "Play Skardela")} />}
+              {study.setup && <Outbound link={destination(study.setup, "Local setup")} />}
+              <Outbound link={destination(study.chapters["My contribution"].evidence, "Contribution commit")} />
+            </div>}
+          </div>
+          <ProjectPlate id={study.opening} eager={!compact && index === 0} />
+        </li>
+      ))}
+    </ul>
+  );
 }

@@ -39,14 +39,14 @@
   --accent: var(--signal);
   --accent-ink: var(--obsidian);
   --focus: #345e15;
-  --project-skardela: #355842;
-  --project-slothsort: #554932;
+  --project-skardela: #85472f;
+  --project-slothsort: #d2c6a9;
 
   --display: "Space Grotesk", Arial, sans-serif;
   --body: Manrope, Arial, sans-serif;
   --mono: "IBM Plex Mono", Consolas, monospace;
-  --hero-type: clamp(3.4rem, 8.1vw, 7rem);
-  --section-type: clamp(2.35rem, 4.7vw, 4.5rem);
+  --hero-type: clamp(3.5rem, 8.2vw, 7.6rem);
+  --section-type: clamp(2.65rem, 5.6vw, 5.8rem);
   --project-type: clamp(1.85rem, 3.1vw, 3.1rem);
   --lead-type: clamp(1.13rem, 1.6vw, 1.5rem);
   --body-type: clamp(1rem, 1.2vw, 1.125rem);

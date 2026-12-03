@@ -5,6 +5,7 @@ export const skardela: Study = {
   name: "Skardela",
   format: "Interactive web",
   source: "sk-rev",
+  opening: "selector",
   demo: "sk-live",
   summary: { text: "A daily puzzle collection picks a repeatable set for the visitor’s local calendar day.", evidence: "sk-daily" },
   diagram: { steps: ["Local date","Day index","Daily puzzles"], evidence: "sk-daily" },
