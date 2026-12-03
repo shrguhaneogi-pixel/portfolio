@@ -29,7 +29,7 @@
 .intake-figure .plate-kind { display: block; }
 .study-evidence { margin-top: 1.75rem; }
 .study-evidence thead th { font: .75rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .035em; }
-.study-evidence tbody th { font-weight: 600; }
+.study-evidence tbody th { font-weight: 600; overflow-wrap: normal; }
 .study-evidence tbody td:last-child { font: .75rem/1.45 var(--mono); }
 .study-evidence tr > :last-child { width: 1%; white-space: nowrap; }
 .study-evidence .row-links { margin-top: .8rem; }

@@ -10,7 +10,8 @@ export function PlateImage({ id, eager = false }: { id: PlateId; eager?: boolean
     // eslint-disable-next-line @next/next/no-img-element
     <img src={source} width={image.width} height={image.height} alt={image.alt}
       srcSet={"small" in image ? `/plates/${image.small} ${image.width / 2}w, ${source} ${image.width}w` : undefined}
-      sizes={"small" in image ? size : undefined} loading={eager ? "eager" : "lazy"} decoding="async" />
+      sizes={"small" in image ? size : undefined} loading={eager ? "eager" : "lazy"}
+      fetchPriority={id === "ribbon" ? "high" : undefined} decoding="async" />
   );
   if (!("mobile" in image)) return fallback;
   return <picture>
