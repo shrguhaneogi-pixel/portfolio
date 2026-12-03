@@ -88,3 +88,11 @@ The percentages express the owner’s creative priorities. The observations and 
 | Behance industrial portfolio | 3% | Reserved pending gallery access. Original explanatory diagrams may be derived from project code. |
 
 **Do** align a claim with an artifact, show an actual decision, use one accent at a time and keep the text route short. **Avoid** proprietary artwork, copied layouts, decorative badges, percentage skill bars, generic gradients, glass panels and interchangeable card grids.
+
+## Phase 3 editorial treatment
+
+The masthead pairs the original SGN mark with the developer’s name and a static half-twist print. Its drawing field may accommodate a future optional interaction. A complete composition and an ordinary Work link are available in the static document.
+
+Selected work alternates the image and description on wide screens. On phones the project title, summary and case-study link precede the figure. Skardela’s oxide field picks up the selector’s orange controls. SlothSort’s manila paper field carries the file, approval aperture and destination folder. Each opening caption identifies the visual, explains its content and links to a pinned source. An experiment receives its historical date beside its title.
+
+Use the warm paper surface for articles and longer technical reading. Reserve Graphite for the Lab specimen and Signal lime for the masthead drawing, focus, primary action and selected parts of diagrams. The reading column keeps one-click evidence beside each chapter. The contact address closes the page at display scale. [Visual audit](docs/PHASE_3_VISUAL_AUDIT.md) · [Asset provenance](docs/ASSET_PROVENANCE.md)

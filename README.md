@@ -17,7 +17,7 @@ Use Node **24.19.0** (24.x LTS) and npm **11.17.0**. From the repository root ru
 | `npm run test:e2e` | Start an isolated static preview and exercise it with Playwright and axe. Build first. The default test port is 4187, configurable with `PORTFOLIO_TEST_PORT`. |
 | `npm run check` | Typecheck, lint, unit tests, production build and browser tests in sequence |
 
-For representative local screenshots, set the environment variable `PORTFOLIO_CAPTURE=1` for the browser tests. Home and both case studies are captured at 390, 768 and 1440 px under `private/evidence/phase-2/`. An installed Chrome channel can be selected with `PLAYWRIGHT_CHANNEL=chrome`.
+For representative local screenshots, set the environment variable `PORTFOLIO_CAPTURE=1` for the browser tests. Home and both case studies are captured at 390, 768 and 1440 px under `private/evidence/phase-3/`. An installed Chrome channel can be selected with `PLAYWRIGHT_CHANNEL=chrome`.
 
 ## Versions and compatibility
 
@@ -41,6 +41,7 @@ Versions selected on 2 December 2026. Package engines and peer ranges were check
 | `src/content/` and `src/lib/` | Public types and approved values, publication selection and UTC-stable date formatting |
 | `src/styles/` | Local font faces, semantic tokens, editorial grid, component styles and motion preferences |
 | `public/fonts/` | Three self-hosted Latin WOFF2 files and their SIL OFL notices |
+| `public/plates/` | Static original SVG drawings and locally served responsive WebP application captures. See [asset provenance](docs/ASSET_PROVENANCE.md). |
 | `scripts/` and `tests/` | Static preview, unit tests and browser acceptance checks |
 | `docs/` | Project plan, historical research and verification results |
 | `private/` | Ignored local evidence. Kept outside app sources and static assets. |

@@ -178,3 +178,49 @@ The résumé, contributions, unconfirmed team credits and learning outcomes stay
 **UNVERIFIED.** Full WCAG conformance, screen readers, physical devices, Firefox, WebKit, Lighthouse lab scores, field Web Vitals and remote CI. Lighthouse CLI was unavailable in the current toolchain.
 
 **Proposed Phase 3.** Refine the case-study openings with revision-matched captures or more detailed original diagrams, with captions, alt text and provenance. Phase 3 awaits separate approval.
+
+## 2026-12-03 · Phase 3 · Visual art direction and editorial design
+
+**Gate READY locally.** Work began on clean main at 8d96712. The accepted Phase 2.5 deployment contains source 1a6080d. The local application gate ran on 0b8e615. It used the existing Node 24.19.0, npm 11.17.0, application dependencies, browser tooling, static export and three self-hosted font families.
+
+| Local revision | Scope |
+| --- | --- |
+| ee4cdc9 | Baseline audit against the live site, accepted captures and private references |
+| 4f379c0 | Homepage, header, footer, work catalog, source-linked plates and asset provenance |
+| 8ed5670 | Both case studies, secondary routes, responsive product capture and regression tests |
+| 0b8e615 | Exact projected SVG ellipses, high-priority masthead image and mobile evidence typography |
+
+Home now pairs the personal masthead with an original static drawing. The dated repository count is secondary to the work and writing. Work alternates a real Skardela selector capture with a SlothSort approval drawing. Both cases retain their chapters, limitations, attribution and links to source evidence. Skardela separates the current CSS selector from its November WebGL2 study. SlothSort includes its actual desktop and phone intake screens and an illustrated four-stage workflow. The original synthetic folder was never classified or moved during capture. [Asset provenance](ASSET_PROVENANCE.md)
+
+About gives education its own dated column. Lab gives the historical experiment a captioned figure and a revision. Writing arranges the six approved articles in a dated journal. The custom 404 leads to Home and Work. The navigation highlights the Work section on its case routes, and the shared footer gives the existing email link a larger target. The [visual audit](PHASE_3_VISUAL_AUDIT.md) records the prioritized findings, reference influences, rubric, and private before-and-after capture links.
+
+### Verification
+
+| Check | Configuration and observed result |
+| --- | --- |
+| Baseline and live comparison | Read the release and rollback record. Vercel CLI 60.0.1 inspected the production alias before and after the work. Both inspections returned dpl_HSZi68LMFFCLJg3dkNERWzAoefBR. The private origin-check.py compared fresh signed-out response bodies with SHA-256 hashes from the accepted export. All seven pages returned 200 and the custom error returned 404. All eight hashes matched. |
+| Aggregate local gate | Ran npm run check with PLAYWRIGHT_CHANNEL=chrome and PORTFOLIO_TEST_PORT=4297. npm run typecheck passed, npm run lint passed with zero warnings, npm run test:unit passed 7 tests, npm run build generated the static export and checked its outbound links, and npm run test:e2e passed 15 tests. The first full attempt encountered an occupied default preview port after a targeted browser run. The dedicated test port resolved the collision. |
+| Responsive layout | Tested Home, Work, Skardela, SlothSort, About, Lab, Writing and the custom 404 at 360, 390, 768, 1024, 1440 and 1920 px. All 48 route-width combinations fit horizontally. Bounds checks covered header links, headings, paragraphs, images, captions and the email link. Local images decoded and all three font faces loaded. Revision cells stayed on one line. |
+| Accessibility and navigation | Axe found zero violations for the configured WCAG tags on the seven pages, custom 404 and expanded mobile menu. Chromium verified the skip link, keyboard disclosure, Escape/focus restoration, Contact, chapter navigation, reduced motion, no-JavaScript document navigation, and eligible adjacent cases. Expected local responses and permitted external link records passed. No unexpected external runtime requests or errors were observed. |
+| Capture review | The private review.cjs inspected the exported pages. 24 full-page PNGs cover the eight destinations at 390, 768 and 1440 px. Actual-size review caught a wrapped revision column and scaled-down upstream controls. A separately captured phone intake view and table adjustments resolved them. compare.py created the review sheets and measured the beginning of the Work surface. |
+| Privacy | Ran python private/evidence/phase-2-5/audit.py against the final 71-file export. The original résumé, private manifest and all 26 reference screenshots matched their baseline fingerprints. Private copies, research markers, machine paths, credential signatures, environment files, source maps and held routes produced zero matches. Git ignore and tracked-file checks kept the evidence and export outside history. |
+
+### Mobile homepage lab measurement
+
+Both endpoints were local production exports on the same loopback preview, measured with Lighthouse 13.7.0 and headless Chrome 158. The mobile preset used 412 × 823 CSS pixels, 1.75 device scale, simulated 150 ms RTT, 1,638.4 Kbit/s throughput and 4× CPU slowdown. The private lab.py invoked a version-pinned npm exec outside the project dependency tree. These are single cold navigation samples on each endpoint.
+
+| Metric | Accepted baseline | Phase 3 gate |
+| --- | ---: | ---: |
+| Performance | 94 | 95 |
+| Accessibility | 100 | 100 |
+| Largest Contentful Paint | 1.34 s | 1.23 s |
+| Cumulative Layout Shift | 0.0011 | 0.0042 |
+| Total Blocking Time | 268 ms | 241 ms |
+| Transfer recorded by Lighthouse | 585,504 bytes | 625,625 bytes |
+| Requests recorded | 11 | 15 |
+
+The additional illustrations increased the sampled transfer by 40,121 bytes. An interim run identified the eager hero image as LCP. Encoding its sections as native ellipses and two edge-on diameters reduced the SVG from 39,046 to 12,577 bytes. The final art inventory contains eight files totaling 172,620 bytes across all responsive variants. Each raster has intrinsic dimensions and offscreen media can load lazily. Raw measurements are in the ignored Phase 3 evidence directory.
+
+**UNVERIFIED.** Full WCAG conformance, screen-reader journeys, physical devices, Firefox, WebKit, field Web Vitals, remote CI and recruiter usability testing. SlothSort’s captures show the pre-scan state. The case documents its model workflow through pinned source. The public résumé, contribution entries, additional team credits and personal learning outcomes remain subject to the [owner checklist](OWNER_CHECKLIST.md).
+
+**Phase 4 proposal.** After owner approval, start the optional Computational Core in the existing masthead space with static SVG/CSS and keyboard- and touch-operable DOM controls. Preserve direct work and contact links, test reduced motion first and measure any later 3D enhancement against this local baseline. Phase 3 has no deployment authorization.

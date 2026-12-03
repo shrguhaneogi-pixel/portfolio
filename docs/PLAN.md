@@ -40,15 +40,17 @@ Each case study opens with a real capture or labeled diagram and a short descrip
 
 **Phase 2.5 gate: READY.** The same verified, staged deployment now serves the assigned public production hostname. The seven canonical and Open Graph URLs, sitemap and robots file use that origin. The [verification log](PROGRESS.md) records the deployment identity and checks.
 
-## Phase 3 · Proposed original visuals and editorial refinement
+## Phase 3 · Visual art direction and editorial refinement
 
-Capture authorized project builds with synthetic data. Caption the revision, action and result. Where a build is unavailable, draw an original architecture illustration of supported behavior. Add project-specific accents, responsive image sizes, page titles and the original social identity.
+The 3 December owner decision authorizes a local editorial pass across Home, Work, the two cases, About, Lab, Writing, the custom 404 and the shared navigation and footer. Lead with revision-matched project captures and clearly identified original drawings. Compare all surfaces with the accepted deployment, the established references and the same weighted visual rubric. Production publication requires a separate decision.
 
 **Accept when** each published featured project has an identifiable visual, caption, meaningful alternative and provenance. Version-labeled historical visuals match their text. Check image crops and text measure on phone and desktop. Audit the public asset list for reference captures, sensitive text, external artwork and unnecessary media weight.
 
-## Phase 4 · Motion and Computational Core
+**Local gate READY, 3 December 2026.** The 24 responsive evidence captures, seven unit tests, 15 Chromium tests, full export scan and read-only production comparison cover the approved scope. The visual assessment and component-level measurements are in the [visual audit](PHASE_3_VISUAL_AUDIT.md) and [progress log](PROGRESS.md).
 
-Build the static SVG/CSS assembly and four ordinary DOM controls first. Add pointer and touch selection, corresponding case links and selective reveals. Introduce a lazy Three.js/React Three Fiber scene only if it meets the same navigation, accessibility and performance requirements. Use one animation library.
+## Phase 4 · Proposed motion and Computational Core
+
+After separate approval, use the masthead figure's existing footprint for an optional four-part study. Start with SVG/CSS and ordinary DOM controls for Interface, Intelligence, Privacy and Reliability. Link only to eligible cases or writing. Exercise keyboard, touch and reduced motion first. Consider a single lazy 3D enhancement only after recording its cost, fallback behavior and resource disposal.
 
 **Accept when** pointer, touch and keyboard reach the same four explanations and eligible destinations. Reduced motion renders a stable frame. Test absent and lost WebGL, offscreen and hidden-tab suspension, unmount disposal and return navigation. Work, résumé and contact remain directly usable through the static page. Verify native scrolling and text input cursors.
 

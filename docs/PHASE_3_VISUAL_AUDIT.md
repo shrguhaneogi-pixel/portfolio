@@ -31,3 +31,24 @@ The same reviewer scores both versions using the owner’s seven weights. Scores
 | Professional and recruiter usability | 8 / 10 | Direct navigation, contact, role statements and evidence are already clear. Comparing the work takes an extra click. |
 | Design consistency | 8 / 10 | Type, spacing and color are disciplined across the routes. Neither project has an identifiable secondary treatment. |
 | **Total** | **61 / 100** | Baseline editorial assessment. |
+
+## Local result
+
+| Criterion | Before → after | Evidence for the second assessment |
+| --- | ---: | --- |
+| Visual identity and originality | 12 → 16 / 20 | The custom ribbon, the flat-cut SGN and the two distinct project plates carry a recognizable drawing language from the header into the work. The journal uses type alone. |
+| Typography and hierarchy | 11 → 12 / 15 | The name, case title and contact address carry the largest type. Technical labels, dates and source revisions remain subordinate and readable. The evidence tables still demand close reading on a phone. |
+| Editorial composition | 8 → 12 / 15 | Alternating spreads lead into an approval example, a historical specimen and a dated journal. The case-study outline gives the longer reading column a stable reference point. |
+| Project presentation | 7 → 17 / 20 | The actual CSS selector identifies current Skardela. SlothSort shows an illustrated approval boundary and its real intake screen, including a separately captured phone view. The material supports the pre-scan state only. |
+| Responsive visual quality | 7 → 8 / 10 | Both project titles precede their figures on phones. The recorded 390 px frame reaches the paper Work section 156 px sooner. Figures and explicit source links add vertical length to the full page. |
+| Professional and recruiter usability | 8 → 9 / 10 | Work still names the individual change beside each project. Education has a dedicated dated entry, the case outline links to tests and the footer email is visible at display scale. Recruiter task completion was not measured. |
+| Design consistency | 8 → 9 / 10 | The same fonts, gutters, focus treatment and source-caption convention tie the routes together. The project accent stays within its subject. |
+| **Total** | **61 → 83 / 100** | One reviewer using the original weights. |
+
+### Screen evidence
+
+At 390 / 768 / 1440 px, the Work surface starts at 941 / 590 / 738 px in the accepted home captures and 785 / 577 / 714 px in the local version. The complete local page measures 3910 / 2671 / 3760 px tall, versus 2921 / 1900 / 2523 px before. These are screenshot coordinates at the recorded viewport sizes. The primary Work and Contact links stay in reach before the project pictures.
+
+The six-width browser matrix checks bounds, short source revisions, image decoding and local requests. The native disclosure, current Work state on both case routes, visible skip link and focus restoration were retained. Actual-size phone review prompted a separate SlothSort capture and a single-line revision column. Layout-shift and load measurements appear in the [progress log](PROGRESS.md).
+
+Private side-by-side views are available for the [desktop opening](../private/evidence/phase-3/compare-home-desktop.jpg), [phone opening](../private/evidence/phase-3/compare-home-phone.jpg), [full homepage sequence](../private/evidence/phase-3/compare-home-sequence.jpg), [Skardela](../private/evidence/phase-3/compare-skardela.jpg) and [SlothSort](../private/evidence/phase-3/compare-slothsort.jpg). Full-page PNGs for Home, Work, both cases, About, Lab, Writing and the 404 at 390, 768 and 1440 px are in the same ignored directory.
