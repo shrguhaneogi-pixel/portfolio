@@ -6,6 +6,7 @@ interface Plate {
   height: number;
   alt: string;
   small?: string;
+  mobile?: { file: string; width: number; height: number };
 }
 
 export const plates = {
@@ -23,6 +24,7 @@ export const plates = {
   },
   intake: {
     file: "slothsort-before-scan.webp", small: "slothsort-before-scan-small.webp", width: 1408, height: 972,
+    mobile: { file: "slothsort-before-scan-mobile.webp", width: 716, height: 1122 },
     alt: "SlothSort before scanning the synthetic sample-files folder. Nothing is ready for review and Execute Move is disabled.",
   },
   turn: {

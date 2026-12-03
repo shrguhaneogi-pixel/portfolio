@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @import "./tokens.css";
 @import "./editorial.css";
+@import "./reading.css";
 @source "../app";
 @source "../components";
 
@@ -74,15 +75,11 @@ a:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible { outline:
 .index-intro { max-width: 68rem; margin-bottom: clamp(2rem, 4.2vw, 4.5rem); }
 .index-intro h1, .spread-heading h2, .journal-home h2 { font-size: var(--section-type); line-height: 1; letter-spacing: -.066em; margin: .8rem 0 1rem; }
 .intro-copy { max-width: 52ch; color: var(--muted); font: 450 var(--lead-type)/1.5 var(--body); }
-.index-row { display: grid; gap: 1rem 2.5rem; padding-block: clamp(1.35rem, 2.8vw, 2.6rem); border-top: 1px solid var(--divider); }
-.index-row h2, .study-evidence h2 { font-size: var(--project-type); letter-spacing: -.054em; line-height: 1.12; }
-.index-row p, .capabilities dd { max-width: 58ch; }
+.capabilities dd { max-width: 58ch; }
 .capabilities { display: grid; gap: 1rem; }
 .capabilities dt { font-weight: 650; }
 .capabilities dd { color: var(--muted); }
 .archive-link { margin-top: 1.5rem; }
-.error-actions .action { background: var(--obsidian); color: var(--paper); }
-.error-actions .action:hover { background: var(--graphite); }
 .study-evidence table { border-collapse: collapse; width: 100%; text-align: left; font-size: var(--caption-type); }
 .study-evidence td, .study-evidence th { border-top: 1px solid var(--divider); padding: .75rem .4rem; overflow-wrap: anywhere; }
 .study-evidence td a { text-decoration: underline; text-underline-offset: .2em; }
@@ -93,7 +90,6 @@ a:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible { outline:
   .desktop-nav .nav-items { display: flex; align-items: center; gap: clamp(1.25rem, 2.4vw, 2.35rem); }
   .desktop-nav .contact-link { border-left: 1px solid var(--divider); padding-left: clamp(1rem, 2vw, 2rem); }
   .contact-link svg { color: var(--signal); }
-  .index-row { grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); }
 }
 @media (forced-colors: active) {
   .action, .menu-glyph { border: 1px solid ButtonText; }

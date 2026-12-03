@@ -5,13 +5,18 @@ export function PlateImage({ id, eager = false }: { id: PlateId; eager?: boolean
   const image = plates[id];
   const source = "/plates/" + image.file;
   const size = id === "selector" ? "(max-width: 600px) 66vw, 370px" : "(max-width: 768px) 85vw, 620px";
-  return (
+  const fallback = (
     // The static export delivers these original SVGs and pre-sized WebPs directly.
     // eslint-disable-next-line @next/next/no-img-element
     <img src={source} width={image.width} height={image.height} alt={image.alt}
       srcSet={"small" in image ? `/plates/${image.small} ${image.width / 2}w, ${source} ${image.width}w` : undefined}
       sizes={"small" in image ? size : undefined} loading={eager ? "eager" : "lazy"} decoding="async" />
   );
+  if (!("mobile" in image)) return fallback;
+  return <picture>
+    <source media="(max-width: 37.5rem)" srcSet={"/plates/" + image.mobile.file} width={image.mobile.width} height={image.mobile.height} />
+    {fallback}
+  </picture>;
 }
 
 export function RibbonPlate() {

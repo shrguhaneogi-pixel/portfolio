@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
-import { IndexIntro, Outbound } from "@/components/ui";
+import { Fragment } from "react";
+import { ProjectPlate } from "@/components/plates";
+import { IntakeFigure, ProcessFigure } from "@/components/study-figures";
+import { Arrow, IndexIntro, Outbound } from "@/components/ui";
 import { projects } from "@/content/portfolio";
-import { chapters, destination } from "@/lib/evidence";
+import { chapters, destination, type Chapter, type Study } from "@/lib/evidence";
 import { pageMetadata } from "@/lib/site-metadata";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -20,38 +23,72 @@ export async function generateMetadata(props: Params) {
   return pageMetadata(`/work/${study.slug}/`, study.name + " · Work");
 }
 
+function chapterId(chapter: Chapter) {
+  return chapter.toLowerCase().replaceAll(" ", "-");
+}
+
+function EvidenceIndex({ study }: { study: Study }) {
+  const claims = [["Overview", study.summary] as const, ...chapters.map((name) => [name, study.chapters[name]] as const)];
+  return (
+    <section className="study-evidence" id="evidence">
+      <h2>Evidence index</h2>
+      <table>
+        <caption className="sr-only">Source files and revisions for {study.name}</caption>
+        <thead><tr><th scope="col">Claim</th><th scope="col">Evidence</th><th scope="col">Revision</th></tr></thead>
+        <tbody>{claims.map(([name, claim]) => {
+          const link = destination(claim.evidence, "Source");
+          const path = new URL(link.href).pathname.split("/");
+          const parts = path.slice(5);
+          return <tr key={name}><th scope="row">{name}</th><td><a href={link.href}>{parts.length ?
+            parts.map((part, i) => <Fragment key={i}>{i > 0 && <>/<wbr /></>}{part}</Fragment>) : "Contribution commit"}</a></td><td>{path[4]?.slice(0, 7)}</td></tr>;
+        })}</tbody>
+      </table>
+      <div className="row-links">
+        <Outbound link={destination(study.source, "Inspected revision")} />
+        {study.related && <Outbound link={destination(study.related, "Related DEV article")} />}
+      </div>
+    </section>
+  );
+}
+
 export default async function StudyPage(props: Params) {
   const study = await findStudy(props);
-  const diagram = study.diagram;
+  const companion = projects.find((other) => other.slug !== study.slug);
   return (
     <article className="paper-surface index-page study"><div className="container">
-      <IndexIntro number="02" section={study.format} title={study.name}>{study.summary.text}</IndexIntro>
-      <figure className="flow-plate dark-surface">
-        <div className="flow-steps" role="img" aria-label={diagram.steps.join(" then ")}>
-          {diagram.steps.map((step, index) => <div key={step}><span className="meta">0{index + 1}</span><strong>{step}</strong></div>)}
+      <div className="study-opening editorial-grid">
+        <div className="study-lead">
+          <IndexIntro number="02" section={study.format} title={study.name}>{study.summary.text}</IndexIntro>
+          <div className="row-links">
+            {study.demo && <Outbound link={destination(study.demo, "Play Skardela")} />}
+            {study.setup && <Outbound link={destination(study.setup, "Local setup instructions")} />}
+            <a className="text-link" href="#evidence">Evidence index<Arrow /></a>
+          </div>
         </div>
-        <figcaption>Architecture diagram · {study.name}<Outbound link={destination(diagram.evidence, "Diagram source")} /></figcaption>
-      </figure>
-      {chapters.map((chapter) => <section key={chapter} className="index-row">
-        <h2>{chapter}</h2><div><p>{study.chapters[chapter].text}</p>
-        <Outbound link={destination(study.chapters[chapter].evidence, "Evidence for " + chapter.toLowerCase())} /></div>
-      </section>)}
-      <section className="study-evidence"><h2>Evidence index</h2>
-        <table><caption className="sr-only">Source files and revisions for the case study</caption>
-          <thead><tr><th>Claim</th><th>Evidence</th><th>Revision</th></tr></thead>
-          <tbody>{[["Overview", study.summary] as const, ...chapters.map((name) => [name, study.chapters[name]] as const)].map(([name, claim]) => {
-            const link = destination(claim.evidence, "Source");
-            const path = new URL(link.href).pathname.split("/");
-            const file = path.slice(5).join("/") || "Contribution commit";
-            return <tr key={name}><th scope="row">{name}</th><td><a href={link.href}>{file}</a></td><td>{path[4]?.slice(0, 7)}</td></tr>;
-          })}</tbody>
-        </table>
-        <div className="row-links"><Outbound link={destination(study.source, "Inspected revision")} />
-          {study.demo && <Outbound link={destination(study.demo, "Play Skardela")} />}
-          {study.setup && <Outbound link={destination(study.setup, "Local setup instructions")} />}
-          {study.related && <Outbound link={destination(study.related, "Related DEV article")} />}
-          <a className="text-link" href="/work/">All work</a></div>
-      </section>
+        <ProjectPlate id={study.opening} eager />
+      </div>
+      <div className="study-reading editorial-grid">
+        <nav aria-label="In this case study" className="study-outline">
+          <p className="meta">In this case study</p>
+          <a href="#my-contribution">My contribution</a><a href="#architecture">Architecture</a>
+          <a href="#tests">Tests</a><a href="#evidence">Evidence index</a>
+        </nav>
+        <div className="study-text">
+          {chapters.map((chapter) => <section className="study-chapter" id={chapterId(chapter)} key={chapter}>
+            <h2>{chapter}</h2>
+            <p>{study.chapters[chapter].text}</p>
+            <Outbound link={destination(study.chapters[chapter].evidence, "Evidence for " + chapter.toLowerCase())} />
+            {chapter === study.diagram.chapter && <ProcessFigure study={study} />}
+            {chapter === "My contribution" && study.opening === "approval" && <IntakeFigure />}
+            {chapter === "Limitations" && study.opening === "selector" && <div><a className="text-link" href="/lab/">The historical cube study<Arrow /></a></div>}
+          </section>)}
+          <EvidenceIndex study={study} />
+        </div>
+      </div>
+      <nav className="study-neighbours" aria-label="Project navigation">
+        <a className="text-link" href="/work/">All work</a>
+        {companion && <a className="adjacent-study" href={`/work/${companion.slug}/`}><span className="meta">{companion.format}</span><strong>{companion.name}</strong><Arrow /></a>}
+      </nav>
     </div></article>
   );
 }

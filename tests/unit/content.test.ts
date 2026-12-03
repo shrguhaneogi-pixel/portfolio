@@ -4,6 +4,9 @@ import { describe, expect, it } from "vitest";
 import { articles, contributions, cubeStudy, navigation, profile, projects } from "../../src/content/portfolio";
 import { publicValue, publishedValues } from "../../src/lib/publication";
 import { displayDate } from "../../src/lib/date";
+import { plates } from "../../src/content/plates";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 
 describe("the approved public catalog", () => {
   it("exposes published records and omits absent or withheld ones", () => {
@@ -44,6 +47,18 @@ it("rejects missing and unpinned claim evidence", () => {
   }
   expect(() => destination("missing", "Link")).toThrow();
   expect(() => destination("li", "LinkedIn")).toThrow();
+});
+
+it("pairs opening plates with the exact project revision and ships every declared asset size", () => {
+  expect(() => releaseStudies([{ status: "published", value: { ...skardela, opening: "approval" } }])).toThrow("Opening figure");
+  for (const plate of Object.values(plates)) {
+    expect(plate.alt.trim()).not.toBe("");
+    expect(Math.min(plate.width, plate.height)).toBeGreaterThan(0);
+    for (const file of "small" in plate ? [plate.file, plate.small] : [plate.file]) {
+      expect(existsSync(join("public", "plates", file)), file).toBe(true);
+    }
+    if ("mobile" in plate) expect(existsSync(join("public", "plates", plate.mobile.file))).toBe(true);
+  }
 });
 it("requires a byline, date, verified article and attributed Lab role", () => {
   expect(articles).toHaveLength(6);

@@ -7,7 +7,10 @@ export const slothsort: Study = {
   source: "sl-rev",
   opening: "approval",
   summary: { text: "A local file organizer separates a model’s suggestion from the decision to move a file.", evidence: "sl-readme" },
-  diagram: { steps: ["Classify filename","Review proposal","Execute approval"], evidence: "sl-readme" },
+  diagram: {
+    label: "From proposal to approved move", chapter: "Architecture",
+    steps: ["Filename metadata", "Local classification", "Human review", "Validated file move"], evidence: "sl-readme",
+  },
   chapters: {
     "Problem": {
       text: "A Downloads folder can mix several kinds of documents. SlothSort proposes destinations from filenames and extensions, leaving the contents on the machine.",

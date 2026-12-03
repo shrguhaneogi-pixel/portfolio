@@ -1,0 +1,87 @@
+/* Article, journal, profile, and recovery layouts share the published grid. */
+.study-opening { align-items: center; padding-bottom: var(--section-space); row-gap: 1.5rem; }
+.study-lead, .study-outline, .study-text, .bio-opening > *, .practice-index > *,
+.specimen-text, .specimen-figure, .error-code, .error-copy { grid-column: 1 / -1; min-width: 0; }
+.study-lead .index-intro { margin-bottom: 1rem; }
+.study-lead .intro-copy { max-width: 34ch; }
+.study-opening .plate-field { aspect-ratio: 1.45; }
+.study-opening .plate-selector img { width: 54%; }
+.study-reading { border-top: 1px solid var(--control-edge); padding-top: clamp(1.6rem, 4vw, 4rem); row-gap: 1.8rem; }
+.study-outline { display: flex; flex-wrap: wrap; align-content: start; column-gap: 1.2rem; }
+.study-outline p { width: 100%; margin-bottom: .4rem; }
+.study-outline a { display: inline-flex; align-items: center; width: fit-content; min-height: 38px; font-size: var(--caption-type); text-decoration: underline; text-underline-offset: .24em; }
+.study-text { max-width: 49rem; }
+.study-chapter { padding-block: 1.35rem 1.65rem; border-top: 1px solid var(--divider); }
+.study-chapter:first-child { padding-top: 0; border-top: 0; }
+.study-chapter h2, .study-evidence h2, .practice-index h2 { margin: 0 0 .65rem; font-size: var(--project-type); line-height: 1.15; letter-spacing: -.052em; }
+.study-chapter > p { max-width: 60ch; }
+.study-chapter > .text-link { margin-top: .35rem; }
+.process-figure, .intake-figure { margin-top: 1.1rem; }
+.process-figure { padding: clamp(1rem, 2vw, 1.75rem); background: var(--surface-secondary); }
+.process-figure ol { display: flex; flex-direction: column; }
+.process-figure li { display: flex; align-items: center; gap: .5rem; font: 500 .94rem/1.4 var(--display); padding-block: .55rem; }
+.process-figure li + li::before { content: ""; width: .42rem; height: .42rem; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transform: rotate(45deg); }
+.process-figure figcaption, .intake-figure figcaption, .specimen-figure figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; margin-top: .65rem; font-size: var(--caption-type); }
+.process-figure figcaption { align-items: center; border-top: 1px solid var(--divider); }
+.intake-figure > div { background: var(--project-slothsort); padding: clamp(.85rem, 2.4vw, 2rem); }
+.intake-figure img { width: 100%; max-width: 38.75rem; margin-inline: auto; }
+.intake-figure figcaption > span { max-width: 48ch; }
+.intake-figure .plate-kind { display: block; }
+.study-evidence { margin-top: 1.75rem; }
+.study-evidence thead th { font: .75rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .035em; }
+.study-evidence tbody th { font-weight: 600; }
+.study-evidence tbody td:last-child { font: .75rem/1.45 var(--mono); }
+.study-evidence tr > :last-child { width: 1%; white-space: nowrap; }
+.study-evidence .row-links { margin-top: .8rem; }
+.study-neighbours { margin-top: var(--section-space); border-top: 1px solid var(--control-edge); display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; padding-top: 1.5rem; }
+.adjacent-study { display: grid; grid-template-columns: auto auto; gap: .2rem .8rem; align-items: baseline; }
+.adjacent-study .meta { grid-column: 1 / -1; }
+.adjacent-study strong { font: 500 var(--project-type)/1.2 var(--display); letter-spacing: -.055em; }
+.adjacent-study:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+
+.bio-opening { align-items: start; row-gap: 1.6rem; }
+.bio-opening .index-intro { margin-bottom: 0; }
+.education-note { border-top: 2px solid var(--ink); padding-top: .75rem; }
+.education-period { font: 500 clamp(2.3rem, 4vw, 4rem)/1.15 var(--display); letter-spacing: -.065em; margin: .8rem 0 1.2rem; }
+.education-course { font-weight: 650; }
+.practice-index { margin-top: var(--section-space); padding-top: 1.5rem; border-top: 1px solid var(--control-edge); row-gap: 1rem; }
+.practice-index .capabilities { gap: 0; }
+.practice-index .capabilities > div { border-bottom: 1px solid var(--divider); padding-block: .85rem 1.1rem; }
+.practice-index .capabilities > div:first-child { padding-top: 0; }
+.practice-index dt { font: 500 var(--lead-type)/1.35 var(--display); letter-spacing: -.03em; }
+.lab-specimen { align-items: center; border-top: 1px solid var(--divider); padding-top: 2rem; row-gap: 1.4rem; }
+.specimen-text h2 { max-width: 13ch; margin: .9rem 0 1rem; font-size: clamp(2.35rem, 4.4vw, 4.6rem); line-height: 1.04; letter-spacing: -.063em; }
+.specimen-text > p:not(.meta) { max-width: 48ch; margin-bottom: .75rem; }
+.specimen-figure { padding: clamp(1rem, 3.6vw, 3.8rem); background: var(--graphite); }
+.specimen-figure img { width: min(100%, 32rem); margin-inline: auto; }
+.specimen-figure figcaption { border-top: 1px solid var(--divider); color: var(--muted); padding-top: .5rem; }
+.journal-masthead { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; border-bottom: 2px solid var(--ink); padding-bottom: 1.6rem; }
+.journal-masthead .index-intro { margin: 0; }
+.journal-masthead .index-intro h1 { margin-bottom: 0; }
+.journal-masthead > p { font-size: var(--caption-type); }
+.writing-page .writing-list a { padding-block: clamp(1.2rem, 2.3vw, 2.35rem); }
+.writing-page .writing-list li:first-child { border-top: 0; }
+.writing-page .writing-list li:first-child h2 { font-size: clamp(1.9rem, 3.8vw, 3.9rem); line-height: 1.07; }
+.writing-page .archive-link { border-top: 1px solid var(--control-edge); padding-top: .75rem; }
+.error-page .editorial-grid { align-items: center; }
+.error-code { color: var(--signal); font: 500 clamp(7rem, 18vw, 19rem)/.85 var(--display); letter-spacing: -.09em; }
+.error-copy h1 { font-size: var(--section-type); line-height: 1.05; letter-spacing: -.065em; margin: 1.1rem 0 .75rem; }
+.error-copy p { max-width: 34ch; color: var(--muted); }
+.error-actions { margin-top: 1.5rem; }
+
+@media (min-width: 48rem) {
+  .study-lead, .study-opening > .project-plate, .bio-opening > *, .practice-index > *,
+  .specimen-text, .specimen-figure, .error-code, .error-copy { grid-column: span 4; }
+  .study-outline { position: sticky; top: calc(var(--header-height) + 1.25rem); align-self: start; flex-direction: column; grid-column: 1 / 3; }
+  .study-text { grid-column: 3 / -1; }
+}
+@media (min-width: 64rem) {
+  .study-lead, .specimen-text, .error-code, .practice-index > div { grid-column: 1 / 6; }
+  .study-opening > .project-plate, .specimen-figure, .error-copy, .practice-index > dl { grid-column: 7 / -1; }
+  .study-outline { grid-column: 1 / 4; }
+  .study-text { grid-column: 5 / 12; }
+  .bio-opening .index-intro { grid-column: 1 / 8; }
+  .education-note { grid-column: 9 / -1; }
+  .process-figure ol { flex-direction: row; justify-content: space-between; column-gap: .75rem; }
+  .process-figure li + li::before { flex: none; transform: rotate(-45deg); }
+}

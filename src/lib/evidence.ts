@@ -26,7 +26,7 @@ export interface Study {
   source: EvidenceId;
   opening: OpeningPlate;
   summary: Claim;
-  diagram: { steps: [string, string, string]; evidence: EvidenceId };
+  diagram: { label: string; chapter: Chapter; steps: [string, string, string, ...string[]]; evidence: EvidenceId };
   chapters: Record<Chapter, Claim>;
   related?: EvidenceId;
   setup?: EvidenceId;

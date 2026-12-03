@@ -146,16 +146,37 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
     page.on("request", (req) => {
       if (new URL(req.url()).origin !== "http://127.0.0.1:" + (process.env.PORTFOLIO_TEST_PORT ?? "4187")) failures.push(req.url());
     });
-    page.on("response", (res) => { if (res.status() >= 400) failures.push(res.url()); });
+    const missingPath = "/viewport-check-missing/";
+    page.on("response", (res) => {
+      if (res.status() === 404 && res.request().isNavigationRequest() && new URL(res.url()).pathname === missingPath) return;
+      if (res.status() >= 400) failures.push(res.url());
+    });
     page.on("pageerror", (error) => failures.push(error.message));
-    for (const { path } of destinations) {
-      await page.goto(path);
+    for (const path of [...destinations.map(item => item.path), missingPath]) {
+      const response = await page.goto(path);
+      expect(response?.status()).toBe(path === missingPath ? 404 : 200);
       await page.evaluate(() => document.fonts.ready);
+      for (const image of await page.locator("main img").all()) {
+        await image.scrollIntoViewIfNeeded();
+        await image.evaluate(node => (node as HTMLImageElement).decode());
+      }
+      await page.evaluate(() => window.scrollTo(0, 0));
+      if (path === "/work/slothsort/") {
+        const capture = await page.locator(".intake-figure img").evaluate(el => (el as HTMLImageElement).currentSrc);
+        expect(capture.endsWith("-mobile.webp")).toBe(width <= 600);
+      }
+      for (const cell of await page.locator(".study-evidence tr > :last-child").all()) {
+        expect(await cell.evaluate(el => {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          return range.getClientRects().length;
+        })).toBe(1);
+      }
       const bounds = await page.evaluate(() => {
-        const visibleLinks = [...document.querySelectorAll("header a, header summary")].filter((el) => el.getClientRects().length);
+        const visibleElements = [...document.querySelectorAll("header a, header summary, main h1, main h2, main h3, main p, figcaption, main img, .footer-email")].filter((el) => el.getClientRects().length);
         return {
           overflow: document.documentElement.scrollWidth - innerWidth,
-          clipped: visibleLinks.some((el) => {
+          clipped: visibleElements.some((el) => {
             const rect = el.getBoundingClientRect();
             return rect.width > 0 && (rect.left < 0 || rect.right > innerWidth + 1);
           }),
@@ -165,7 +186,7 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
       });
       expect(bounds, path).toEqual({ overflow: 0, clipped: false, fonts: true });
       if ((path === "/" || path.startsWith("/work/") && path !== "/work/") && process.env.PORTFOLIO_CAPTURE === "1" && [390, 768, 1440].includes(width)) {
-        const directory = join("private", "evidence", "phase-2");
+        const directory = join("private", "evidence", "phase-3");
         await mkdir(directory, { recursive: true });
         await page.screenshot({ path: join(directory, `${path.split("/").filter(Boolean).at(-1) ?? "home"}-${width}.png`), fullPage: true, animations: "disabled" });
       }
@@ -173,6 +194,36 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
     expect(failures).toEqual([]);
   });
 }
+
+test("the case figures retain their labels, local image bytes and one-click source revisions", async ({ page }) => {
+  for (const study of projects) {
+    await page.goto(`/work/${study.slug}/`);
+    const figure = page.locator(".study-opening figure");
+    const revision = registry[study.source].href.split("/").at(-1)!;
+    await expect(figure.locator("figcaption a")).toHaveAttribute("href", new RegExp(revision));
+    const label = study.opening === "selector" ? "Product capture" : "Architecture illustration";
+    await expect(figure.locator("figcaption")).toContainText(label);
+    for (const image of await page.locator("main img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      expect(await image.evaluate(async (node) => {
+        const img = node as HTMLImageElement;
+        await img.decode();
+        return img.alt.length > 10 && img.naturalWidth > 0 && new URL(img.currentSrc).pathname.startsWith("/plates/") &&
+          Math.abs(img.getBoundingClientRect().width / img.getBoundingClientRect().height - img.naturalWidth / img.naturalHeight) < 0.02;
+      })).toBe(true);
+    }
+    await page.getByRole("navigation", { name: "In this case study" }).getByRole("link", { name: "Tests" }).click();
+    const top = await page.locator("#tests").evaluate(el => el.getBoundingClientRect().top);
+    const headerBottom = await page.locator(".site-header").evaluate(el => el.getBoundingClientRect().bottom);
+    expect(top).toBeGreaterThanOrEqual(headerBottom);
+    const adjacent = projects.find(other => other.slug !== study.slug)!;
+    await page.getByRole("navigation", { name: "Project navigation" }).getByRole("link", { name: new RegExp(adjacent.name) }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(adjacent.name);
+  }
+  await page.goto("/lab/");
+  await expect(page.locator("main time")).toHaveAttribute("datetime", "2026-11-05");
+  await expect(page.locator("main figure figcaption")).toContainText("historical WebGL2 experiment");
+});
 
 test("each rendered link opens an approved destination or a complete local document", async ({ page, request, baseURL }) => {
   const checked = new Set<string>();

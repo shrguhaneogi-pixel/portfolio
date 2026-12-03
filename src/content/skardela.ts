@@ -8,7 +8,10 @@ export const skardela: Study = {
   opening: "selector",
   demo: "sk-live",
   summary: { text: "A daily puzzle collection picks a repeatable set for the visitor’s local calendar day.", evidence: "sk-daily" },
-  diagram: { steps: ["Local date","Day index","Daily puzzles"], evidence: "sk-daily" },
+  diagram: {
+    label: "Daily puzzle selection", chapter: "Design decision",
+    steps: ["Local date", "Day index", "Daily puzzles"], evidence: "sk-daily",
+  },
   chapters: {
     "Problem": {
       text: "Choose a puzzle for each difficulty from a pool that changes as puzzles are added.",
