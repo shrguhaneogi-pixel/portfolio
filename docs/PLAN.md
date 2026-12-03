@@ -36,6 +36,10 @@ Each case study opens with a real capture or labeled diagram and a short descrip
 
 **Phase 2 gate: READY.** Delivery includes both revision-pinned studies, seven public pages and a custom 404. The [verification log](PROGRESS.md) records the release gate and the [owner checklist](OWNER_CHECKLIST.md) records future publication inputs.
 
+## Phase 2.5 · Initial static publication
+
+**Phase 2.5 gate: READY.** The same verified, staged deployment now serves the assigned public production hostname. The seven canonical and Open Graph URLs, sitemap and robots file use that origin. The [verification log](PROGRESS.md) records the deployment identity and checks.
+
 ## Phase 3 · Proposed original visuals and editorial refinement
 
 Capture authorized project builds with synthetic data. Caption the revision, action and result. Where a build is unavailable, draw an original architecture illustration of supported behavior. Add project-specific accents, responsive image sizes, page titles and the original social identity.
@@ -71,6 +75,6 @@ Prepare reviewed résumé access, per-page metadata and Open Graph images, sitem
 | Repository count | Feature the dated GitHub snapshot and refresh it at each verification. The Phase 2 account and owner-list checks both returned 27 on 2 December 2026. |
 | Contribution and Lab credits | Keep the public contribution collection empty until the owner provides information. Wider team credits and permission to feature other Lab candidates remain pending. |
 | LinkedIn | Use the owner’s `https://www.linkedin.com/in/shreyasgn` as a contact destination only. |
-| Production domain | Hold portfolio canonical URLs and production-specific SEO until the owner supplies a domain. |
+| Production domain | The Phase 2.5 approval uses the Vercel-assigned hostname for production metadata. A custom domain requires a separate owner decision. |
 
 At each phase boundary, record intended changes, checks actually run, browser observations, fixes, source versions and open issues. Update [the progress log](PROGRESS.md), commit verified increments locally and wait for the next phase instruction.

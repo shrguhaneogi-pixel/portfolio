@@ -140,3 +140,41 @@ The original résumé, private ledger and 26 reference screenshots matched the p
 **UNVERIFIED.** Full WCAG conformance, screen readers, physical devices, Firefox and WebKit, Lighthouse, field Web Vitals and remote CI execution. Upstream project test suites and live SlothSort inference were not run as part of this portfolio gate.
 
 **Next phase.** Subject to separate approval, refine the two case-study opening visuals with revision-matched captures or more detailed original diagrams. Review their captions, alt text, responsive image sizes and source attribution. All Phase 2 commits are local.
+
+## 2026-12-03 · Phase 2.5 · Initial Vercel deployment
+
+| Item | Verified value |
+| --- | --- |
+| Phase 2.5 gate | READY |
+| Production | [shreyasgn.vercel.app](https://shreyasgn.vercel.app/) |
+| Staged preview | [Protected deployment URL](https://shreyasgn-65ab557d3-shrguhaneogi-pixels-projects.vercel.app/) |
+| Vercel project and plan | shreyasgn · Hobby · personal, non-commercial use |
+| Accepted baseline and uploaded source revision | 223e502 and 1a6080dbcdbf53daa69b89d6d1da1f00f9d28b8d |
+| CLI and deployed artifact | Vercel CLI 60.0.1 on Node 24.19.0. 63 audited static files plus Build Output API v3 routing. |
+| Deployment ID | dpl_HSZi68LMFFCLJg3dkNERWzAoefBR |
+| Release path | Build locally, upload prebuilt with production domain assignment skipped, verify the unique deployment URL, then promote that same ID. The staged URL served as the owner-approved preview. |
+
+### Checks and release commands
+
+| Command or check | Result |
+| --- | --- |
+| git rev-parse --short HEAD and git status --short | Started clean on main at 223e502. Phase 1 was an ancestor and Phase 2 was recorded as READY. |
+| npm ci --strict-peer-deps --no-audit --no-fund | Installed 227 packages from the existing lockfile. |
+| npm run check | Typecheck, zero-warning lint, six unit tests, static export and 14 local Chromium tests passed with production metadata. Early checks caught the explicit static route setting needed for the metadata files and the inherited homepage title. Both were corrected before upload. |
+| python private/evidence/phase-2-5/audit.py | Original résumé, private manifest and all 26 reference screenshots retained their accepted fingerprints. The full 63-file export passed the private-file, research-marker, path, credential, environment-file and source map scan. Both held case-study routes were absent. |
+| vercel whoami, vercel api and vercel project add | Reused the existing authenticated CLI session. Confirmed Hobby, created the first unused approved project name and read its assigned production hostname. No Git repository was connected and no paid resource was created. |
+| vercel deploy --prebuilt --prod --skip-domain --archive=tgz | Uploaded just the prebuilt bundle from an isolated temporary directory. The first transfer stopped before a deployment existed. The archive transfer created one READY deployment. The server extracted the archive without rebuilding the Next.js application. The stable hostname returned 404 while the candidate was staged. |
+| vercel inspect and check-hosted.ps1 staged | Confirmed the deployment ID. The protected preview passed seven direct HTML routes, trailing-slash redirects, 19 branded 404 probes, 21 asset checks and all 15 Chromium tests. Scoped Vercel automation access was revoked after verification. |
+| vercel promote dpl_HSZi68LMFFCLJg3dkNERWzAoefBR | Assigned the production hostname to the same verified deployment. Inspection of the production hostname returned the identical deployment ID. |
+| check-hosted.ps1 production | Fresh signed-out requests passed seven HTML routes, trailing-slash redirects, 19 branded 404 probes, 21 asset checks and 15 Chromium tests. |
+| External destinations | All 25 source, demo and profile links matched the expected statuses. Twenty-four returned 200 and the owner-supplied LinkedIn link returned 999. |
+
+The HTTP audit compared all seven returned documents and the checked asset payloads with the local archive. Vercel appended a cookie-gated Toolbar bootstrap to one JavaScript bundle. The underlying bundle bytes matched. Toolbar visibility is disabled at the project level, and fresh sessions made zero external runtime requests. CSS, JavaScript, SVG and the three WOFF2 fonts returned the expected content types. Production CSS and fonts sent public cache headers requiring revalidation. The private HTTP reports record the observed headers.
+
+Chromium checked direct loads and reloads, canonical and Open Graph URLs, the seven-entry sitemap, robots.txt, keyboard navigation, Escape and focus restoration, and navigation with JavaScript disabled. At 360, 390, 768, 1024, 1440 and 1920 px, all released pages passed overflow, header clipping, font and network checks. Axe found zero violations across all released routes, the branded 404 and the expanded menu. Three production homepage captures are under private/evidence/phase-2-5.
+
+The résumé, contributions, unconfirmed team credits and learning outcomes stay withheld under the [owner checklist](OWNER_CHECKLIST.md). The assigned Vercel hostname is the production origin. Hobby is for personal, non-commercial use and should be reconsidered if that changes. The first release has no prior production deployment. For a future rollback, use the previous eligible deployment ID with the CLI and repeat the production checks. See the [release procedure](../README.md).
+
+**UNVERIFIED.** Full WCAG conformance, screen readers, physical devices, Firefox, WebKit, Lighthouse lab scores, field Web Vitals and remote CI. Lighthouse CLI was unavailable in the current toolchain.
+
+**Proposed Phase 3.** Refine the case-study openings with revision-matched captures or more detailed original diagrams, with captions, alt text and provenance. Phase 3 awaits separate approval.

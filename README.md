@@ -50,3 +50,13 @@ Each internal link opens a complete exported HTML document. This keeps navigatio
 The fonts are Latin subsets from Fontsource **5.3.0**. Space Grotesk and Manrope use one normal variable file each. IBM Plex Mono uses the 400 normal cut. The font archives were checked against the npm SHA-512 integrity values. Keep the license files with the fonts. [Space Grotesk](https://fontsource.org/fonts/space-grotesk) · [Manrope](https://fontsource.org/fonts/manrope) · [IBM Plex Mono](https://fontsource.org/fonts/ibm-plex-mono)
 
 To add public content, use the current owner decisions in [the plan](docs/PLAN.md) with the private verification record. Build from explicit typed public values. Omit controls for absent or withheld destinations. The original résumé stays private until the owner approves a separate public file. See [the progress log](docs/PROGRESS.md) for the verified Phase 1 scope.
+
+## Static Vercel release
+
+The production origin is recorded in the site metadata and in the [Phase 2.5 verification report](docs/PROGRESS.md). The project uses Vercel Hobby for this personal, non-commercial portfolio. Reconsider the plan if the site becomes commercial. [Vercel Hobby terms](https://vercel.com/docs/plans/hobby)
+
+For a future authorized release, build and audit locally. In an isolated directory, copy only the audited export into `.vercel/output/static/` and copy `vercel.static.json` to `.vercel/output/config.json`. Verify the copied files by checksum. The routing config keeps directory URLs with trailing slashes and serves the branded 404 with HTTP 404 for missing paths.
+
+Use the official CLI help for the installed version. Stage with `vercel deploy --prebuilt --prod --skip-domain --archive=tgz` targeting the existing Hobby project. Verify that candidate on its unique URL. Then use `vercel promote <verified-deployment-id>` to assign the production domain to the same deployment. Recheck the public hostname after promotion. [Vercel CLI deployment guide](https://vercel.com/docs/cli/deploying-from-cli)
+
+On a later release, if the previous production deployment is eligible on Hobby, use `vercel rollback <previous-production-deployment-id>` and verify the alias and live routes. The initial release has no previous production deployment. If an eligible rollback is unavailable, stage a retained, audited export from a known-good revision and promote that verified candidate. [Instant rollback](https://vercel.com/docs/instant-rollback)
