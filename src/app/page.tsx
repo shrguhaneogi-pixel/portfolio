@@ -3,6 +3,9 @@ import { Arrow, SectionLabel } from "@/components/ui";
 import { articles, capabilities, cubeStudy, profile } from "@/content/portfolio";
 import { displayDate } from "@/lib/date";
 import { WorkIndex } from "@/components/work-index";
+import { pageMetadata } from "@/lib/site-metadata";
+
+export const metadata = pageMetadata("/");
 
 export default function Home() {
   const count = profile.repositoryCount;

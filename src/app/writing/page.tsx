@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-metadata";
 import { Arrow, IndexIntro, Outbound } from "@/components/ui";
 import { destination } from "@/lib/evidence";
 import { articles } from "@/content/portfolio";
 import { displayDate } from "@/lib/date";
 
-export const metadata: Metadata = { title: "Writing" };
+export const metadata = pageMetadata("/writing/", "Writing");
 
 export default function Writing() {
   return (

@@ -1,7 +1,7 @@
 import { WorkIndex } from "@/components/work-index";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-metadata";
 import { IndexIntro } from "@/components/ui";
-export const metadata: Metadata = { title: "Work" };
+export const metadata = pageMetadata("/work/", "Work");
 
 export default function Work() {
   return (

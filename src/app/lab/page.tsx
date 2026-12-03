@@ -1,10 +1,10 @@
 import { destination } from "@/lib/evidence";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-metadata";
 import { IndexIntro, Outbound } from "@/components/ui";
 import { cubeStudy } from "@/content/portfolio";
 import { displayDate } from "@/lib/date";
 
-export const metadata: Metadata = { title: "Lab" };
+export const metadata = pageMetadata("/lab/", "Lab");
 
 export default function Lab() {
   return (

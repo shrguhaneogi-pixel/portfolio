@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { IndexIntro, Outbound } from "@/components/ui";
 import { projects } from "@/content/portfolio";
 import { chapters, destination } from "@/lib/evidence";
+import { pageMetadata } from "@/lib/site-metadata";
 
 type Params = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -15,7 +16,8 @@ async function findStudy({ params }: Params) {
 }
 
 export async function generateMetadata(props: Params) {
-  return { title: (await findStudy(props)).name + " · Work" };
+  const study = await findStudy(props);
+  return pageMetadata(`/work/${study.slug}/`, study.name + " · Work");
 }
 
 export default async function StudyPage(props: Params) {
