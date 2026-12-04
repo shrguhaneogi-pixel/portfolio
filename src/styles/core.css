@@ -21,7 +21,7 @@
 .core-readout { color: var(--signal); }
 .core-stage {
   position: relative;
-  aspect-ratio: 900 / 738;
+  aspect-ratio: var(--assembly-height, 1.63);
   isolation: isolate;
   background:
     linear-gradient(90deg, transparent calc(50% - .5px), #82967a30 50%, transparent calc(50% + .5px)),
@@ -47,8 +47,8 @@
 .computational-core:has([value="intelligence"]:checked) { --core-print: url("../components/core/intelligence.webp"); }
 .computational-core:has([value="privacy"]:checked) { --core-print: url("../components/core/privacy.webp"); }
 .computational-core:has([value="reliability"]:checked) { --core-print: url("../components/core/reliability.webp"); }
-.core-canvas { opacity: 0; touch-action: pan-y pinch-zoom; }
-.computational-core[data-renderer="webgl2"] .core-canvas { opacity: 1; cursor: grab; }
+.core-canvas { opacity: 0; touch-action: pan-y pinch-zoom; pointer-events: none; }
+.computational-core[data-renderer="webgl2"] .core-canvas { opacity: 1; cursor: grab; pointer-events: auto; }
 .computational-core[data-renderer="webgl2"] .core-canvas:active { cursor: grabbing; }
 .computational-core[data-renderer="webgl2"] .core-poster { background-image: none; }
 .core-turn {
@@ -85,6 +85,5 @@
 .computational-core:has([value="intelligence"]:checked) [data-pose="intelligence"],
 .computational-core:has([value="privacy"]:checked) [data-pose="privacy"],
 .computational-core:has([value="reliability"]:checked) [data-pose="reliability"] { display: flex; }
-@media (min-width: 48rem) { .computational-core { grid-column: 5 / -1; } }
-@media (min-width: 64rem) { .computational-core { grid-column: 7 / -1; } }
+@media (min-width: 48rem) and (max-width: 63.99rem) { .core-stage { aspect-ratio: 1.32; } }
 @media (forced-colors: active) { .core-selector input:checked + span { border-bottom: 3px double SelectedItem; } }

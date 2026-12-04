@@ -70,9 +70,8 @@ export function createRenderer(canvas: HTMLCanvasElement) {
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0, 0, 0, 0);
 
-  function draw(mix: Float32Array, yaw: number, pitch: number) {
+  function draw(mix: Float32Array, yaw: number, pitch: number, layers: number) {
     if (!gl) return;
-    const layers = canvas.clientWidth < 500 ? 29 : 35;
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(angles, yaw, pitch);
     gl.uniform4fv(weights, mix);

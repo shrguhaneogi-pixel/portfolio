@@ -28,7 +28,7 @@ export function CoreSurface() {
     async function sync() {
       if (!canvas || !figure) return;
       if (motion.matches) { release(); return; }
-      if (!visible || document.hidden || pending || stop || failed) return;
+      if (!visible || document.hidden || document.readyState !== "complete" || pending || stop || failed) return;
       const ticket = ++session;
       pending = true;
       try {
@@ -64,12 +64,14 @@ export function CoreSurface() {
       void sync();
     });
     observer.observe(canvas);
+    window.addEventListener("load", sync, { once: true });
     motion.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
     return () => {
       active = false;
       release();
       observer.disconnect();
+      window.removeEventListener("load", sync);
       motion.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
     };

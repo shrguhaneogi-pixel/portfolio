@@ -2,6 +2,7 @@
 .atelier-hero {
   --surface: #141613;
   --divider: #41483c;
+  --assembly-height: 1.63;
   isolation: isolate;
 }
 
@@ -9,7 +10,7 @@
   position: relative;
   align-items: center;
   padding-block: 0 clamp(1rem, 2.5vw, 2.5rem);
-  row-gap: clamp(1rem, 2.2vw, 2.4rem);
+  row-gap: clamp(.85rem, 2.1vw, 1.9rem);
 }
 
 .cover-rail {
@@ -56,8 +57,9 @@
   z-index: -1;
   inset: 3rem 0 0;
   pointer-events: none;
-  background-image: linear-gradient(to right, #8a9c7a20 1px, transparent 1px);
-  background-size: calc((100% + var(--grid-gap)) / var(--columns)) 100%;
+  background-image: linear-gradient(to right, #8a9c7a24 1px, transparent 1px),
+    linear-gradient(to bottom, #8a9c7a20 1px, transparent 1px);
+  background-size: calc((100% + var(--grid-gap)) / var(--columns)) 100%, 100% 25%;
 }
 
 .home-work .spread-heading h2 {
@@ -167,7 +169,11 @@
 @media (max-width: 34rem) {
   .cover-rail { grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
   .cover-rail > span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
-  .cover-rail { padding-block: .6rem; }
+  .cover-rail { padding-block: .55rem; }
+  .atelier-hero h1 { margin-bottom: .72rem; }
+  .atelier-hero .hero-title { font-size: 1.05rem; }
+  .atelier-hero .hero-tagline { margin-top: .2rem; }
+  .atelier-hero .action { min-height: 44px; margin-top: .85rem; }
 }
 
 @media (max-width: 47.99rem) {
@@ -185,10 +191,33 @@
 }
 
 @media (min-width: 64rem) {
-  .atelier-hero .hero-copy { grid-column: 1 / 7; }
-  .atelier-hero .computational-core { grid-column: 7 / -1; }
-  .atelier-hero h1 { font-size: clamp(5.1rem, 10vw, 10.7rem); }
-  .atelier-hero .signature-line:nth-child(2) { font-size: .82em; }
+  .atelier-hero { --assembly-height: 1.62; }
+  .atelier-hero .hero-copy {
+    grid-column: 1 / 9;
+    grid-row: 2;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: clamp(3.6rem, 5.6vw, 6.4rem) 1.1rem;
+    pointer-events: none;
+  }
+  .atelier-hero .hero-copy > * { width: fit-content; pointer-events: auto; }
+  .atelier-hero .computational-core { grid-column: 5 / -1; grid-row: 2; }
+  .atelier-hero .core-stage { isolation: auto; }
+  .atelier-hero .core-selector, .atelier-hero .core-related { margin-inline-start: 13%; }
+  .atelier-hero h1 {
+    font-size: clamp(5.75rem, 11.5vw, 12.35rem);
+    line-height: .83;
+    text-wrap: nowrap;
+  }
+  .atelier-hero .signature-line:nth-child(2) { font-size: .84em; }
+  .atelier-hero .hero-intro {
+    max-width: min(37vw, 34rem);
+    background: var(--surface);
+    border-inline-start: 2px solid var(--signal);
+    padding: .6rem 1rem .6rem 1.1rem;
+  }
   .about-page .bio-opening { align-items: end; }
 }
 
@@ -204,8 +233,9 @@
   ::view-transition-new(root) { animation: document-in 320ms var(--ease) both; }
   ::view-transition-old(masthead), ::view-transition-new(masthead) { animation-duration: 160ms; }
 
-  .signature-line > span { animation: signature-in 640ms cubic-bezier(.2, .8, .24, 1) both; }
-  .signature-line:nth-child(2) > span { animation-duration: 760ms; animation-delay: 65ms; }
+  .signature-line > span { animation: signature-in 490ms cubic-bezier(.2, .8, .24, 1) both; }
+  .signature-line:nth-child(2) > span { animation-duration: 550ms; animation-delay: 45ms; }
+  .core-stage { animation: assembly-in 580ms var(--ease) both; }
   .mobile-nav[open] .nav-items { animation: nav-unfold 180ms var(--ease) both; }
 
   @supports (animation-timeline: view()) {
@@ -234,6 +264,7 @@
   from { transform: translateY(.83em) skewY(-4deg); }
   to { transform: none; }
 }
+@keyframes assembly-in { from { translate: 0 10px; } }
 @keyframes document-away { to { opacity: 0; translate: 0 -9px; } }
 @keyframes document-in { from { opacity: .28; translate: 0 14px; } }
 @keyframes nav-unfold { from { opacity: .7; transform: translateY(-.3rem); } }

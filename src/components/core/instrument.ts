@@ -19,6 +19,7 @@ export function mountInstrument(figure: HTMLElement, canvas: HTMLCanvasElement) 
   let pointer: number | null = null;
   let startX = 0, startY = 0;
   let visible = true, frame = 0, previous = 0;
+  let layers = 29;
 
   function draw(time: number) {
     frame = 0;
@@ -34,8 +35,8 @@ export function mountInstrument(figure: HTMLElement, canvas: HTMLCanvasElement) 
       weights[i] = weights[i]! + distance * amount;
       remaining = Math.max(remaining, Math.abs(distance));
     }
-    renderer.draw(weights, yaw, pitch);
-    figure.dataset.renderer = "webgl2";
+    renderer.draw(weights, yaw, pitch, layers);
+    if (!figure.dataset.renderer) figure.dataset.renderer = "webgl2";
     if (remaining > .001) frame = requestAnimationFrame(draw);
     else previous = 0;
   }
@@ -52,10 +53,14 @@ export function mountInstrument(figure: HTMLElement, canvas: HTMLCanvasElement) 
   });
   visibility.observe(canvas);
   document.addEventListener("visibilitychange", () => document.hidden ? suspend() : requestDraw(), options);
-  const resize = new ResizeObserver(() => {
-    const ratio = Math.min(devicePixelRatio || 1, canvas.clientWidth < 500 ? 1.4 : 1.65, 1100 / Math.max(1, canvas.clientWidth));
-    canvas.width = Math.max(1, Math.round(canvas.clientWidth * ratio));
-    canvas.height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+  const resize = new ResizeObserver(([entry]) => {
+    const { width, height } = entry!.contentRect;
+    layers = width < 500 ? 29 : 35;
+    const ratio = Math.min(devicePixelRatio || 1, width < 500 ? 1.25 : 1.55, 1100 / Math.max(1, width));
+    const targetWidth = Math.max(1, Math.round(width * ratio));
+    const targetHeight = Math.max(1, Math.round(height * ratio));
+    if (targetWidth !== canvas.width) canvas.width = targetWidth;
+    if (targetHeight !== canvas.height) canvas.height = targetHeight;
     requestDraw();
   });
   resize.observe(canvas);

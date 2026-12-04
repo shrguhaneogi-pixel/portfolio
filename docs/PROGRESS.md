@@ -302,3 +302,17 @@ Lighthouse **13.7.0** used Headless Chrome **158** on Windows with mobile simula
 The next action is owner creative review of the local revision and its cover comparisons. Phase 5 requires separate approval.
 
 **UNVERIFIED.** Full WCAG conformance, screen-reader journeys, physical devices and GPU hardware, Firefox, WebKit, background-tab timing on a physical device, field Web Vitals, remote CI and recruiter usability. For Phase 5, prioritize physical touch and assistive-technology verification, comparative measurements on slower hardware and the gallery’s final motion pacing after creative review.
+
+## 2026-12-04 · Phase 4.5 · Finishing and staged review
+
+Started on clean `main` at the accepted `54d9d8c`. Node 26.14.0 and npm 11.21.3 remain the local runtime. The accepted export had 81 files and passed the existing protected-fingerprint and path scan.
+
+The Phase 3.5 and early Phase 4 public 404 was a real outage. The Git deployment had used the Other preset and served `public/` assets while missing the static HTML. At the Phase 4.5 baseline, the production alias resolved to a newer READY Git deployment, `dpl_3o1MXgo2wrg33hcWwfn3xjfAZfF3`, from `54d9d8c` using the Next.js preset. All seven intended pages returned HTTP 200. The test miss returned HTTP 404 with HTML. The existing project reports Hobby, Node 26.x and Standard Deployment Protection. No production settings were changed.
+
+### Cover checkpoint
+
+The desktop name and assembly now occupy a common ruled field, with the last letters overlapping the sculpture and the Work action on a separate lower register. On the emulated 390 px viewport the artwork stage fell from 291 to 218 CSS px. The two phone captures retained the full four-state control strip. The responsive poster and display font have explicit preload hints, and the Core CSS is now delivered in the main stylesheet. WebGL startup waits for page load, print decoding and idle scheduling. The interactive renderer reads canvas dimensions on resize and caps DPR at 1.25 on compact scenes and 1.55 above that breakpoint.
+
+The same Lighthouse configuration yielded 74–99 and 1.81–3.51 s LCP across three local baseline runs, with identical transfer bytes. The archived comparison remains 76 and 3.61 s. Instrumentation in headless Chrome identified context acquisition as a long task with the software renderer. Shader linking itself measured below the timer resolution. The phone backing buffer fell from 497 × 407 to 444 × 272. Physical GPU utilization remains unverified. See the ignored Phase 4.5 observations for raw values.
+
+Next action is the navigation, exhibition and Lab finishing pass. After checking those changes in the browser, rerun the full suite and privacy audit, measure the completed export and stage the audited artifact.

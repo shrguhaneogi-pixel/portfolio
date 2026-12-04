@@ -1,7 +1,6 @@
 import { CoreSurface } from "./core-surface";
 import interfacePrint from "./interface.webp";
 import compactPrint from "./interface-compact.webp";
-import "@/styles/core.css";
 
 const disciplines = [
   { id: "interface", label: "Interface", form: "Aperture", detail: "Choose a puzzle face", destination: "/work/skardela/", project: "Skardela" },
@@ -13,6 +12,8 @@ const disciplines = [
 export function ComputationalCore() {
   return (
     <figure className="computational-core" aria-labelledby="core-title">
+      <link rel="preload" as="image" href={compactPrint.src} media="(max-width: 37.5rem)" fetchPriority="high" />
+      <link rel="preload" as="image" href={interfacePrint.src} media="(width > 37.5rem)" fetchPriority="high" />
       <figcaption className="core-heading">
         <span id="core-title">Computational Core</span>
         <span className="core-readout" aria-hidden="true">{disciplines.map((item, index) =>

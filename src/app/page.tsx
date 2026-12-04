@@ -24,9 +24,11 @@ export default function Home() {
               <span className="signature-line"><span>{profile.givenName}</span></span>{" "}
               <span className="signature-line"><span>{profile.familyName}</span></span>
             </h1>
-            <p className="hero-title">{profile.title}</p>
-            <p className="hero-tagline">{profile.tagline}</p>
-            <a className="action" href="/work/" data-cursor="view" data-magnet>Explore work<Arrow /></a>
+            <div className="hero-intro">
+              <p className="hero-title">{profile.title}</p>
+              <p className="hero-tagline">{profile.tagline}</p>
+              <a className="action" href="/work/" data-cursor="view" data-magnet>Explore work<Arrow /></a>
+            </div>
           </div>
           <ComputationalCore />
         </div>

@@ -4,6 +4,7 @@
 @import "./reading.css";
 @import "./exhibitions.css";
 @import "./creative.css";
+@import "./core.css";
 @source "../app";
 @source "../components";
 
