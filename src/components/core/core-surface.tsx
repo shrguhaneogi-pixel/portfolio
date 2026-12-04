@@ -14,11 +14,14 @@ export function CoreSurface() {
     let session = 0;
     let pending = false;
     let failed = false;
+    let cancelStartup: (() => void) | undefined;
     let stop: (() => void) | undefined;
 
     function release() {
       session++;
       pending = false;
+      cancelStartup?.();
+      cancelStartup = undefined;
       stop?.();
       stop = undefined;
     }
@@ -29,6 +32,22 @@ export function CoreSurface() {
       const ticket = ++session;
       pending = true;
       try {
+        // Give the high-priority print a paint before compiling the shaders.
+        const print = figure.querySelector("img");
+        await print?.decode().catch(() => undefined);
+        if (!active || ticket !== session) return;
+        await new Promise<void>(resolve => {
+          if (typeof window.requestIdleCallback === "function") {
+            const idle = requestIdleCallback(() => resolve(), { timeout: 700 });
+            cancelStartup = () => { cancelIdleCallback(idle); resolve(); };
+          } else {
+            const timer = window.setTimeout(resolve, 120);
+            cancelStartup = () => { clearTimeout(timer); resolve(); };
+          }
+        });
+        if (!active || ticket !== session) return;
+        cancelStartup = undefined;
+        if (!visible || document.hidden || motion.matches) return;
         const { mountInstrument } = await import("./instrument");
         if (active && session === ticket && visible && !document.hidden && !motion.matches) {
           stop = mountInstrument(figure, canvas) ?? undefined;

@@ -260,12 +260,45 @@ Next incomplete milestone is the interactive four-state sculpture in the oversiz
 
 ### Core and cover checkpoint
 
-The preceding local revision `dd384ce` records the prototype selection. This checkpoint adds the cutaway WebGL2 assembly, its four static prints and native discipline controls, the oversized signature and shared motion and cursor primitives. Chrome rendered the assembly at 628 × 515 in the desktop capture and 355 × 291 at phone size. The aperture, branch, enclosure and register retained distinct silhouettes. Five focused browser tests passed for selection, relayout, touch drag, rendering suspension, buffer cleanup, context loss and restoration, and reduced-motion and no-script prints. The first visual pass prompted wider name proportions, more space between letters and project-specific captions.
+The preceding local revision `dd384ce` records the prototype selection. This checkpoint adds the cutaway WebGL2 assembly, its four static prints and native discipline controls, the oversized signature and shared motion and cursor primitives. Chrome rendered the assembly at 628 × 515 in the desktop capture and 355 × 291 at phone size. The aperture, branch, enclosure and register retained distinct silhouettes. Five focused browser tests passed for selection, touch drag, rendering suspension, buffer cleanup, context loss and restoration, and reduced-motion and no-script prints. The first visual pass prompted wider name proportions, more space between letters and project-specific captions.
 
 Next action is to verify the latest styling in the production export and exercise the already implemented fold net, approval desk, plotter and Switchyard with the full browser matrix. The final gate still needs fresh performance measurements and the complete export privacy scan.
 
 ### Exhibition and Lab checkpoint
 
-Core and cover are committed at `6d56e34`. The Work index and case openings now use oxide and manila environments with original registration drawings and the authenticated project imagery. Skardela’s case has a folding net with six connected faces. SlothSort’s case has a synthetic review desk that displays approved, withheld and collision outcomes. The Lab retains the dated cube study and adds the Harmonic Plotter and Switchyard. The 4 December GitHub account and owner listing each returned 27 public repositories. The Skardela demo resolved to its approved URL with HTTP 200.
+Core and cover are committed at `6d56e34`. The Work index and case openings now use oxide and manila environments with original registration drawings and revision-pinned project imagery. Skardela’s case has a folding net with six connected faces. SlothSort’s case has a synthetic review desk that displays approved, withheld and collision outcomes. The Lab retains the dated cube study and adds the Harmonic Plotter and Switchyard. The 4 December GitHub account and owner listing each returned 27 public repositories. The Skardela demo resolved to its approved URL with HTTP 200.
 
 Chromium exercised the case and Lab controls, the contextual reticle and stationary Work link hit area, and the shared title on ordinary document navigation. The first full pass found mismatched visible and accessible names on the three Lab switches. The corrected controls expose the same words visitors see and announce their state via the pressed property. Next action is to finish the corrected full suite and publish the local verification report with the before-and-after evidence.
+
+### Creative review checkpoint
+
+**Gate READY FOR CREATIVE REVIEW, local.** The exhibitions and Lab are committed at `bf3c60b`. After the label fix, the full suite passed and the export scan identified byte-identical pairs of four authored Core renderings and their private prototype copies. The public delivery assets were resampled for the site. The 61,252-byte desktop Interface print replaces the 94,364-byte original. A distinct 28,360-byte phone print loads with high fetch priority. The original private frames remain in the ignored archive. The renderer waits for image decoding and an idle window before startup.
+
+Chrome captured the settled cover at 1440 × 900 and 390 × 844. Direct inspection covered the four sculptural states, mouse and touch input, the compact menu, the case instruments and both Lab instruments. The static cover comparison, contact sheet and interaction frames are ignored local evidence under `private/evidence/phase-4/`. Look for `comparison-cover-1440.jpg`, `comparison-cover-390.jpg`, `exhibition-review.jpg` and the `interaction-*.png` sequences. The qualitative review scored 91/100. The smaller phone presentation and the dense SlothSort intake crop impose the clearest visual trade-offs. [Creative review rubric](PHASE_4_CREATIVE_DIRECTION.md#creative-review)
+
+The read-only Vercel CLI lookup resolved the production hostname to the same deployment recorded in Phase 3.5, `dpl_5gUPGF8xPUu8W92hQmMKvaXu9res`. Signed-out public route probes still returned the pre-existing HTTP 404, and the published ribbon asset returned 200.
+
+The Core uses a single instanced draw with 29 laminations on the smaller scene and 35 on desktop. It caps backing width at 1100 pixels and DPR at 1.4 or 1.65 according to scene size. It stops scheduling frames once the input settles and suspends rendering out of view. The lost-context test observed the selected print and a successful redraw after restoration. The reduced-motion test observed deletion of both geometry buffers. [Rendering choices and dependency licenses](PHASE_4_REFERENCES.md#runtime-rendering-and-licensing)
+
+| Final verification | Result |
+| --- | --- |
+| `npm ci --engine-strict --strict-peer-deps --no-audit --no-fund` | 227 packages with Node 26.14.0 and npm 11.21.3. The existing lockfile and dependencies were retained. |
+| `npm run check` | Type checking, zero-warning lint, 7 unit tests, static export and link validation, and 25 Chromium tests passed. |
+| Route and viewport matrix | Seven routes and the HTTP 404 at 360, 390, 768, 1024, 1440 and 1920 px. Local fonts loaded. No horizontal overflow, clipped checked elements, unexpected browser errors or external runtime requests. |
+| Accessibility and static fallback | Zero axe violations in the checked route, 404, expanded-mobile-menu and file-review states. Keyboard skip and menu focus restoration passed. Same-origin links opened complete documents without JavaScript. The tests covered reduced motion, absent and restored WebGL, touch and GPU buffer cleanup. |
+| Full export scan | All 81 files passed path, content and private-fingerprint checks. The ignored résumé, verification manifest and all 26 reference screenshots matched the baseline. The public résumé control, additional credits and held studies remain withheld. |
+
+Lighthouse **13.7.0** used Headless Chrome **158** on Windows with mobile simulated throttling and the local static preview. The first Phase 4 run treated the Core's CSS background as the largest paint. The optimized run regained five performance points and reduced recorded transfer by 31,705 bytes. The remaining mobile performance regression is material. Interaction checks passed on the desktop host with software WebGL. Lab metrics describe the navigation under simulated throttling.
+
+| Mobile lab measurement | Phase 3 | Phase 4 before delivery optimization | Phase 4 final |
+| --- | ---: | ---: | ---: |
+| Performance | 95 | 71 | 76 |
+| Accessibility | 100 | 100 | 100 |
+| Largest Contentful Paint | 1.23 s | 3.81 s | 3.61 s |
+| Total Blocking Time | 241 ms | 678 ms | 555 ms |
+| Cumulative Layout Shift | 0.0042 | 0 | 0 |
+| Transfer | 625,625 B | 759,766 B | 728,061 B |
+
+The next action is owner creative review of the local revision and its cover comparisons. Phase 5 requires separate approval.
+
+**UNVERIFIED.** Full WCAG conformance, screen-reader journeys, physical devices and GPU hardware, Firefox, WebKit, background-tab timing on a physical device, field Web Vitals, remote CI and recruiter usability. For Phase 5, prioritize physical touch and assistive-technology verification, comparative measurements on slower hardware and the gallery’s final motion pacing after creative review.

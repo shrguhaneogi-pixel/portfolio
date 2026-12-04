@@ -17,7 +17,7 @@ Use Node **26.14.0** (26.x LTS) and its bundled npm **11.21.3**. Select the vers
 | `npm run test:e2e` | Start an isolated static preview and exercise it with Playwright and axe. Build first. The default test port is 4187, configurable with `PORTFOLIO_TEST_PORT`. |
 | `npm run check` | Typecheck, lint, unit tests, production build and browser tests in sequence |
 
-For representative local screenshots, set the environment variable `PORTFOLIO_CAPTURE=1` for the browser tests. Home and both case studies are captured at 390, 768 and 1440 px under `private/evidence/phase-3/`. An installed Chrome channel can be selected with `PLAYWRIGHT_CHANNEL=chrome`.
+For representative local screenshots, set the environment variable `PORTFOLIO_CAPTURE=1` for the browser tests. Home and both case studies are captured at 390, 768 and 1440 px under `private/evidence/phase-4/`. An installed Chrome channel can be selected with `PLAYWRIGHT_CHANNEL=chrome`.
 
 ## Versions and compatibility
 
@@ -46,7 +46,7 @@ The runtime was verified on 3 December 2026 against the application and tooling 
 | `docs/` | Project plan, historical research and verification results |
 | `private/` | Ignored local evidence. Kept outside app sources and static assets. |
 
-Each internal link opens a complete exported HTML document. This keeps navigation independent of App Router segment prefetching on static hosts. The only client boundary owned by the app is the navigation, for active destinations and keyboard dismissal. The compact disclosure uses native HTML and remains operable without JavaScript. All identity geometry renders as static SVG. The GitHub statistic is a dated local value with a link to its source.
+Each internal link opens a complete exported HTML document. Supported browsers can animate these navigations with same-origin CSS View Transitions. The compact menu and the Core’s discipline selectors remain operable without JavaScript. The Core paints a responsive, high-priority WebP, then initializes the original WebGL2 renderer during idle time when visible. Reduced motion and unavailable WebGL use local prints. The cursor, case-study simulations and Lab controls each have a small client boundary. The GitHub statistic is a dated local value with a link to its source.
 
 The fonts are Latin subsets from Fontsource **5.3.0**. Space Grotesk and Manrope use one normal variable file each. IBM Plex Mono uses the 400 normal cut. The font archives were checked against the npm SHA-512 integrity values. Keep the license files with the fonts. [Space Grotesk](https://fontsource.org/fonts/space-grotesk) · [Manrope](https://fontsource.org/fonts/manrope) · [IBM Plex Mono](https://fontsource.org/fonts/ibm-plex-mono)
 

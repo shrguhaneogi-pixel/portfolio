@@ -40,7 +40,10 @@
 .core-stage::after { inset: auto 0 10% auto; transform: rotate(180deg); }
 .core-poster, .core-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .core-poster { background: var(--core-print) center / contain no-repeat; }
-.computational-core { --core-print: url("../components/core/interface.webp"); }
+.core-poster picture, .core-poster img { display: block; width: 100%; height: 100%; }
+.core-poster img { object-fit: contain; }
+.computational-core:has(input:checked:not([value="interface"])) .core-poster picture,
+.computational-core[data-renderer="webgl2"] .core-poster picture { visibility: hidden; }
 .computational-core:has([value="intelligence"]:checked) { --core-print: url("../components/core/intelligence.webp"); }
 .computational-core:has([value="privacy"]:checked) { --core-print: url("../components/core/privacy.webp"); }
 .computational-core:has([value="reliability"]:checked) { --core-print: url("../components/core/reliability.webp"); }

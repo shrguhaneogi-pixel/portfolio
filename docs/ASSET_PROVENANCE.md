@@ -12,3 +12,14 @@ All new plates are local static files. Descriptions, intrinsic dimensions and re
 | Supporting marks and rules | The accepted SGN header mark and favicon retain their original polygon geometry. Native CSS draws the figure registration marks, field rings and approval sequence. Directional arrows use the existing inline SVG. | Local markup, SVG and CSS. |
 
 The two products were captured on 3 December 2026. Raster conversion resampled the smaller sizes with Lanczos and encoded WebP with quality 89. Captured pixels retain the upstream UI. Neither product receives a screenshot of the other project or an inferred historical state. Font sources and SIL notices are documented in the [runtime guide](../README.md).
+
+## Phase 4 exhibit assets
+
+| Asset | Origin |
+| --- | --- |
+| Computational Core | Original parametric plate mesh, instancing and GLSL material. The same shader rendered a transparent frame for each discipline. The shipped WebP prints are 800 px-wide Lanczos resamples encoded at quality 79. A 480 px-wide, quality-76 Interface print serves the first paint on small screens. The larger prototype frames stay in the ignored evidence directory. [Renderer source](../src/components/core/renderer.ts) · [Shader source](../src/components/core/material.ts) |
+| Exhibition plates | The oxide perspective lines and the manila routing traces are original inline SVG. The selected project stills reuse the revision-pinned assets above. [Exhibition compositions](../src/components/exhibition-plate.tsx) |
+| Fold and approval instruments | The cube net uses an original hinge and projection calculation. The approval exhibit draws synthetic slips and routes in markup. [Fold study](../src/components/fold-study.tsx) · [File review](../src/components/file-review-study.tsx) |
+| Lab | The plotter samples two sine functions. Switchyard draws a small directed graph and highlights a shortest route. The historical quarter-turn drawing remains attributed above. [Lab instruments](../src/components/lab-instruments.tsx) |
+
+All additions are original code or frames rendered by it. The reference sites supplied interaction observations. The repository contains zero AI-generated artwork, stock imagery from this phase or assets copied from those references.

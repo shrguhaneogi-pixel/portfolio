@@ -1,4 +1,6 @@
 import { CoreSurface } from "./core-surface";
+import interfacePrint from "./interface.webp";
+import compactPrint from "./interface-compact.webp";
 import "@/styles/core.css";
 
 const disciplines = [
@@ -17,7 +19,13 @@ export function ComputationalCore() {
           <span key={item.id} data-pose={item.id}>{`0${index + 1} / ${item.form}`}</span>)}</span>
       </figcaption>
       <div className="core-stage">
-        <div className="core-poster" role="img" aria-label="A cutaway sculpture built from layers of machined metal. Its geometry changes with the selected discipline." />
+        <div className="core-poster" role="img" aria-label="A cutaway sculpture built from layers of machined metal. Its geometry changes with the selected discipline.">
+          <picture>
+            <source media="(max-width: 37.5rem)" srcSet={compactPrint.src} />
+            {/* The static export serves the two finished sizes directly. */}
+            <img src={interfacePrint.src} width={interfacePrint.width} height={interfacePrint.height} alt="" fetchPriority="high" />
+          </picture>
+        </div>
         <CoreSurface />
         <div className="core-turn">
           <button type="button" data-turn="-1" aria-label="Turn sculpture left">←</button>

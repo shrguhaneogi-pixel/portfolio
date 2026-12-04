@@ -74,7 +74,8 @@ test("the four static prints and project links work with JavaScript disabled", a
     for (const [label, project] of [["Interface", "Skardela"], ["Intelligence", "SlothSort"], ["Privacy", "SlothSort"], ["Reliability", "Skardela"]] as const) {
       await core.getByText(label, { exact: true }).tap();
       await expect(core.getByRole("radio", { name: label })).toBeChecked();
-      await expect(core.locator(".core-poster")).toHaveCSS("background-image", new RegExp(label.toLowerCase()));
+      if (label === "Interface") await expect(core.locator(".core-poster img")).toBeVisible();
+      else await expect(core.locator(".core-poster")).toHaveCSS("background-image", new RegExp(label.toLowerCase()));
       await expect(core.getByRole("link", { name: project })).toBeVisible();
     }
     await core.getByRole("link", { name: "Skardela" }).tap();

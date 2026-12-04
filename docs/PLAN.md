@@ -54,11 +54,13 @@ Use the exact Node 26 LTS release in `.nvmrc` and its bundled npm in local devel
 
 The commit that records the [Phase 3.5 verification](PROGRESS.md#2026-12-03--phase-35--runtime-and-infrastructure) is the local baseline for Phase 4. Production currently points to a separate Git-built artifact with a routing failure. Production remediation and Phase 4 require separate owner authorization.
 
-## Phase 4 · Proposed motion and Computational Core
+## Phase 4 · Experimental Interface, Edition 01
 
-After separate approval, use the masthead figure's existing footprint for an optional four-part study. Start with SVG/CSS and ordinary DOM controls for Interface, Intelligence, Privacy and Reliability. Link only to eligible cases or writing. Exercise keyboard, touch and reduced motion first. Consider a single lazy 3D enhancement only after recording its cost, fallback behavior and resource disposal.
+The owner approved the expanded creative direction. Compare rendered procedural prototypes and build the four-discipline Core, an oversized kinetic cover, two project exhibitions, the contextual reticle and two playable Lab instruments. Maintain existing article and case-study evidence. See the [creative direction](PHASE_4_CREATIVE_DIRECTION.md) and [interaction research](PHASE_4_REFERENCES.md).
 
-**Accept when** pointer, touch and keyboard reach the same four explanations and eligible destinations. Reduced motion renders a stable frame. Test absent and lost WebGL, offscreen and hidden-tab suspension, unmount disposal and return navigation. Work, résumé and contact remain directly usable through the static page. Verify native scrolling and text input cursors.
+**Accept when** real browser inspection confirms the four selectable shapes, cursor and magnetic feedback, native scroll choreography, full-document transitions, distinctive project exhibits and playable instruments. Verify keyboard and touch, static fallbacks, lost and absent WebGL, suspended rendering, GPU cleanup and reduced motion. The original content, direct links, privacy, static routing and production deployment remain protected. Record visual comparisons, creative assessment and measured performance before the local review gate.
+
+**Local gate READY FOR CREATIVE REVIEW, 4 December 2026.** The local build passed all route, interaction, responsive and export privacy checks. The performance cost of the richer opening is logged alongside the before-and-after visual evidence. [Phase 4 verification](PROGRESS.md#creative-review-checkpoint)
 
 ## Phase 5 · Accessibility, performance and test hardening
 
