@@ -18,7 +18,7 @@ export function SiteFooter() {
     <footer className="site-footer dark-surface" id="contact" tabIndex={-1}>
       <div className="container footer-inner">
         <h2 className="footer-label">Contact</h2>
-        <a className="footer-email" href={`mailto:${profile.email}`}>{profile.email}<Arrow diagonal /></a>
+        <a className="footer-email" href={`mailto:${profile.email}`} data-magnet>{profile.email}<Arrow diagonal /></a>
         <div className="footer-base">
           <p>{profile.givenName} {profile.familyName}<span> / </span>{profile.location}</p>
           <nav aria-label="Social profiles"><ul className="footer-links">

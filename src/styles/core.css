@@ -1,0 +1,87 @@
+.computational-core {
+  min-width: 0;
+  width: 100%;
+  grid-column: 1 / -1;
+  margin: 0;
+  font: .75rem/1.4 var(--mono);
+  color: var(--paper);
+}
+.core-heading, .core-related > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+}
+.core-heading {
+  padding-top: .6rem;
+  text-transform: uppercase;
+  letter-spacing: .075em;
+  border-top: 1px solid #687269;
+}
+.core-readout { color: var(--signal); }
+.core-stage {
+  position: relative;
+  aspect-ratio: 900 / 738;
+  isolation: isolate;
+  background:
+    linear-gradient(90deg, transparent calc(50% - .5px), #82967a30 50%, transparent calc(50% + .5px)),
+    linear-gradient(0deg, transparent calc(50% - .5px), #82967a30 50%, transparent calc(50% + .5px));
+}
+.core-stage::before, .core-stage::after {
+  content: "";
+  position: absolute;
+  inset: 7% auto auto 0;
+  width: .7rem;
+  height: .7rem;
+  border-top: 1px solid #70806d;
+  border-left: 1px solid #70806d;
+  pointer-events: none;
+}
+.core-stage::after { inset: auto 0 10% auto; transform: rotate(180deg); }
+.core-poster, .core-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.core-poster { background: var(--core-print) center / contain no-repeat; }
+.computational-core { --core-print: url("../components/core/interface.webp"); }
+.computational-core:has([value="intelligence"]:checked) { --core-print: url("../components/core/intelligence.webp"); }
+.computational-core:has([value="privacy"]:checked) { --core-print: url("../components/core/privacy.webp"); }
+.computational-core:has([value="reliability"]:checked) { --core-print: url("../components/core/reliability.webp"); }
+.core-canvas { opacity: 0; touch-action: pan-y pinch-zoom; }
+.computational-core[data-renderer="webgl2"] .core-canvas { opacity: 1; cursor: grab; }
+.computational-core[data-renderer="webgl2"] .core-canvas:active { cursor: grabbing; }
+.computational-core[data-renderer="webgl2"] .core-poster { background-image: none; }
+.core-turn {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  align-items: center;
+  background: var(--obsidian);
+  color: #ced4c8;
+}
+.computational-core[data-renderer="webgl2"] .core-turn { display: flex; }
+.core-turn button { min-width: 2.5rem; min-height: 2.55rem; font-size: 1.05rem; cursor: pointer; }
+.core-turn button:hover, .core-related a:hover { color: var(--signal); }
+.core-turn button:focus-visible { outline: 2px solid var(--signal); outline-offset: -3px; }
+.core-selector { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); min-width: 0; border: 0; margin: 0; padding: 0; }
+.core-selector label { position: relative; cursor: pointer; }
+.core-selector label span {
+  display: flex;
+  min-height: 2.8rem;
+  align-items: center;
+  justify-content: center;
+  border-top: 2px solid #596156;
+  font-size: clamp(.6875rem, .9vw, .80rem);
+}
+.core-selector input, .core-legend { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.core-selector input:checked + span { color: var(--signal); border-color: currentColor; background: #c4f36b0b; }
+.core-selector label:hover span { color: var(--signal); }
+.core-selector input:focus-visible + span { outline: 2px solid var(--signal); outline-offset: -3px; }
+.core-related { border-top: 1px solid #455043; color: #b1b9b1; }
+.core-related a { display: inline-flex; gap: .6rem; align-items: center; min-height: 2.5rem; color: var(--paper); }
+.computational-core [data-pose] { display: none; }
+.computational-core:has([value="interface"]:checked) [data-pose="interface"],
+.computational-core:has([value="intelligence"]:checked) [data-pose="intelligence"],
+.computational-core:has([value="privacy"]:checked) [data-pose="privacy"],
+.computational-core:has([value="reliability"]:checked) [data-pose="reliability"] { display: flex; }
+@media (min-width: 48rem) { .computational-core { grid-column: 5 / -1; } }
+@media (min-width: 64rem) { .computational-core { grid-column: 7 / -1; } }
+@media (forced-colors: active) { .core-selector input:checked + span { border-bottom: 3px double SelectedItem; } }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { ContextCursor } from "@/components/context-cursor";
 import { SiteFooter, SiteHeader } from "@/components/shell";
 import "@/styles/global.css";
 
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteHeader />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <SiteFooter />
+        <ContextCursor />
       </body>
     </html>
   );

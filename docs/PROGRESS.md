@@ -257,3 +257,9 @@ Resumed from clean implementation baseline `cb2da04` on `main` with the creative
 The baseline audit verified the accepted résumé, manifest and 26 reference-screen fingerprints and all 71 export files. The official Node release index still listed Node 26.14.0 with npm 11.21.3 as the latest Node 26 LTS. The signed-out production homepage returned the pre-existing Vercel HTTP 404 at recovery.
 
 Next incomplete milestone is the interactive four-state sculpture in the oversized homepage composition. Then verify the exhibition interactions, Lab, global motion and responsive and privacy gates.
+
+### Core and cover checkpoint
+
+The preceding local revision `dd384ce` records the prototype selection. This checkpoint adds the cutaway WebGL2 assembly, its four static prints and native discipline controls, the oversized signature and shared motion and cursor primitives. Chrome rendered the assembly at 628 × 515 in the desktop capture and 355 × 291 at phone size. The aperture, branch, enclosure and register retained distinct silhouettes. Five focused browser tests passed for selection, relayout, touch drag, rendering suspension, buffer cleanup, context loss and restoration, and reduced-motion and no-script prints. The first visual pass prompted wider name proportions, more space between letters and project-specific captions.
+
+Next action is to verify the latest styling in the production export and exercise the already implemented fold net, approval desk, plotter and Switchyard with the full browser matrix. The final gate still needs fresh performance measurements and the complete export privacy scan.

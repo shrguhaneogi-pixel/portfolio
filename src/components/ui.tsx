@@ -10,7 +10,7 @@ export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 }
 
 export function Outbound({ link }: { link: ExternalLink }) {
-  return <a className="text-link" href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<Arrow diagonal /></a>;
+  return <a className="text-link" href={link.href} target="_blank" rel="noopener noreferrer" data-cursor="external">{link.label}<Arrow diagonal /></a>;
 }
 
 export function SectionLabel({ number, children }: { number: string; children: ReactNode }) {

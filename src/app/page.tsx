@@ -1,4 +1,5 @@
-import { PlateImage, RibbonPlate } from "@/components/plates";
+import { ComputationalCore } from "@/components/core/computational-core";
+import { PlateImage } from "@/components/plates";
 import { Arrow, SectionLabel } from "@/components/ui";
 import { WorkIndex } from "@/components/work-index";
 import { articles, cubeStudy, profile } from "@/content/portfolio";
@@ -11,16 +12,23 @@ export default function Home() {
   const count = profile.repositoryCount;
   return (
     <>
-      <section className="hero dark-surface" aria-labelledby="profile-name">
+      <section className="hero atelier-hero dark-surface" aria-labelledby="profile-name">
         <div className="container hero-grid editorial-grid">
+          <div className="cover-rail">
+            <SectionLabel number="01">Profile</SectionLabel>
+            <span>Experimental Interface / Edition 01</span>
+            <span>{profile.location}</span>
+          </div>
           <div className="hero-copy">
-            <div className="hero-kicker"><SectionLabel number="01">Profile</SectionLabel><span>{profile.location}</span></div>
-            <h1 id="profile-name"><span>{profile.givenName}</span>{" "}<span>{profile.familyName}</span></h1>
+            <h1 id="profile-name">
+              <span className="signature-line"><span>{profile.givenName}</span></span>{" "}
+              <span className="signature-line"><span>{profile.familyName}</span></span>
+            </h1>
             <p className="hero-title">{profile.title}</p>
             <p className="hero-tagline">{profile.tagline}</p>
-            <a className="action" href="/work/">Explore work<Arrow /></a>
+            <a className="action" href="/work/" data-cursor="view" data-magnet>Explore work<Arrow /></a>
           </div>
-          <RibbonPlate />
+          <ComputationalCore />
         </div>
         <div className="record-strip"><div className="container record-inner">
           <p className="availability"><i className="status-dot" aria-hidden="true" />{profile.availability}</p>
@@ -36,7 +44,7 @@ export default function Home() {
 
       <section className="practice-band dark-surface"><div className="container editorial-grid practice-grid">
         <div className="practice-title"><SectionLabel number="03">Engineering practice</SectionLabel>
-          <h2>AI proposes.<br />Engineering verifies.<br /><em>Design makes it usable.</em></h2>
+          <h2><span>AI proposes.</span> <span>Engineering verifies.</span> <em>Design makes it usable.</em></h2>
         </div>
         <div className="practice-example">
           <p className="meta">Inside SlothSort</p>
