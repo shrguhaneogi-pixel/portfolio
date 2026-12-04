@@ -2,6 +2,7 @@
 @import "./tokens.css";
 @import "./editorial.css";
 @import "./reading.css";
+@import "./exhibitions.css";
 @import "./creative.css";
 @source "../app";
 @source "../components";

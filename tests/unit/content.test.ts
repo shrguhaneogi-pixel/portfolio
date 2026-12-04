@@ -25,7 +25,7 @@ describe("the approved public catalog", () => {
 
   it("dates the repository count and applies the owner's profile decisions", () => {
     expect(profile.repositoryCount.value).toBe(27);
-    expect(displayDate(profile.repositoryCount.observedOn)).toBe("02 Dec 2026");
+    expect(displayDate(profile.repositoryCount.observedOn)).toBe("04 Dec 2026");
     expect(profile.education.qualification).toBe("B.Tech in CSE");
     expect(profile.profiles.find((link) => link.label === "LinkedIn")?.href).toBe("https://www.linkedin.com/in/shreyasgn");
   });

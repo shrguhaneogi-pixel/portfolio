@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
-import { ProjectPlate } from "@/components/plates";
+import { ExhibitionPlate } from "@/components/exhibition-plate";
+import { FileReviewStudy } from "@/components/file-review-study";
+import { FoldStudy } from "@/components/fold-study";
 import { IntakeFigure, ProcessFigure } from "@/components/study-figures";
 import { Arrow, IndexIntro, Outbound } from "@/components/ui";
 import { projects } from "@/content/portfolio";
@@ -55,18 +57,20 @@ export default async function StudyPage(props: Params) {
   const study = await findStudy(props);
   const companion = projects.find((other) => other.slug !== study.slug);
   return (
-    <article className="paper-surface index-page study"><div className="container">
+    <article className={`paper-surface index-page study exhibition-study exhibit-${study.slug}`}><div className="container">
       <div className="study-opening editorial-grid">
         <div className="study-lead">
           <IndexIntro number="02" section={study.format} title={study.name}>{study.summary.text}</IndexIntro>
           <div className="row-links">
             {study.demo && <Outbound link={destination(study.demo, "Play Skardela")} />}
             {study.setup && <Outbound link={destination(study.setup, "Local setup instructions")} />}
+            <a className="text-link" data-cursor="inspect" href={study.opening === "selector" ? "#fold-title" : "#review-title"}>{study.opening === "selector" ? "Geometry study" : "Approval simulation"}<Arrow /></a>
             <a className="text-link" href="#evidence">Evidence index<Arrow /></a>
           </div>
         </div>
-        <ProjectPlate id={study.opening} eager />
+        <ExhibitionPlate id={study.opening} eager />
       </div>
+      {study.opening === "selector" ? <FoldStudy /> : <FileReviewStudy />}
       <div className="study-reading editorial-grid">
         <nav aria-label="In this case study" className="study-outline">
           <p className="meta">In this case study</p>
@@ -87,7 +91,7 @@ export default async function StudyPage(props: Params) {
       </div>
       <nav className="study-neighbours" aria-label="Project navigation">
         <a className="text-link" href="/work/">All work</a>
-        {companion && <a className="adjacent-study" href={`/work/${companion.slug}/`}><span className="meta">{companion.format}</span><strong>{companion.name}</strong><Arrow /></a>}
+        {companion && <a className="adjacent-study" data-cursor="view project" href={`/work/${companion.slug}/`}><span className="meta">{companion.format}</span><strong>{companion.name}</strong><Arrow /></a>}
       </nav>
     </div></article>
   );

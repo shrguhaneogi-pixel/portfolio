@@ -25,7 +25,7 @@ export const profile: Profile = {
   repositoryCount: {
     label: "Public repositories",
     value: 27,
-    observedOn: "2026-12-02",
+    observedOn: "2026-12-04",
     source: destination("repos", "GitHub"),
   },
   resume: { status: "withheld" },

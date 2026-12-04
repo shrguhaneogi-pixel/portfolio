@@ -1,4 +1,5 @@
 import { PlateImage } from "@/components/plates";
+import { HarmonicPlotter, Switchboard } from "@/components/lab-instruments";
 import { destination } from "@/lib/evidence";
 import { pageMetadata } from "@/lib/site-metadata";
 import { IndexIntro, Outbound } from "@/components/ui";
@@ -11,6 +12,8 @@ export default function Lab() {
   return (
     <div className="dark-surface index-page lab-page"><div className="container">
       <IndexIntro number="04" section="Lab" title="Engineering studies" />
+      <HarmonicPlotter />
+      <Switchboard />
       <article className="lab-specimen editorial-grid">
         <div className="specimen-text">
           <p className="meta">{cubeStudy.state} · <time dateTime={cubeStudy.date}>{displayDate(cubeStudy.date)}</time></p>

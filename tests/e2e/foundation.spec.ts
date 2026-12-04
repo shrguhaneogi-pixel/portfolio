@@ -22,6 +22,7 @@ async function checkAccessibility(page: Page) {
 }
 
 test("the static routes render with working navigation and no unexpected runtime requests or errors", async ({ page, baseURL }) => {
+  test.setTimeout(60_000); // Seven document navigations and axe scans share this budget.
   const errors: string[] = [];
   const externalRequests = new Set<string>();
   page.on("pageerror", (error) => errors.push(error.message));
@@ -186,7 +187,7 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
       });
       expect(bounds, path).toEqual({ overflow: 0, clipped: false, fonts: true });
       if ((path === "/" || path.startsWith("/work/") && path !== "/work/") && process.env.PORTFOLIO_CAPTURE === "1" && [390, 768, 1440].includes(width)) {
-        const directory = join("private", "evidence", "phase-3");
+        const directory = join("private", "evidence", "phase-4");
         await mkdir(directory, { recursive: true });
         await page.screenshot({ path: join(directory, `${path.split("/").filter(Boolean).at(-1) ?? "home"}-${width}.png`), fullPage: true, animations: "disabled" });
       }
