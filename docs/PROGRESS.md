@@ -337,3 +337,17 @@ Lighthouse 13.7.0 used Headless Chrome 158 on Windows with simulated mobile thro
 All three finished runs met the 85 and 2.5 s targets. The scores ranged from 89 to 97. LCP stayed between 1.812 and 1.815 s. The controlled comparison shows stable LCP, higher median blocking time and lower layout shift. The original 76 was reproducible as a low result on the baseline, which ranged from 74 to 99 without changes to bytes. The lab does not establish a field speedup. The cover and navigation captures, instrument states, and raw samples are in the ignored Phase 4.5 evidence folder.
 
 Next action is the authenticated staged HTTPS review and a read-only recheck of the production alias. Focused Firefox and WebKit checks depend on the availability of their Playwright browser binaries.
+
+### Staged review gate
+
+**READY FOR STAGED REVIEW.** The staged candidate contains revision `348c3ec6b973dc7c17d17be7a7f714b4e4a3d66c`, deployment `dpl_572uSpiP1VY4bfTDfDgbs7fmhgKM`. The existing `shreyasgn` Hobby project accepted the checksum-matched prebuilt archive of 81 static files and one routing file through Vercel CLI 68.5.0. The deployment reports READY with an empty alias list. [Protected review URL](https://shreyasgn-kjy9rs6ha-shrguhaneogi-pixels-projects.vercel.app/) · [Deployment details](https://vercel.com/shrguhaneogi-pixels-projects/shreyasgn/572uSpiP1VY4bfTDfDgbs7fmhgKM)
+
+| Staged check | Result |
+| --- | --- |
+| HTTPS and routing | Seven HTML documents, robots, sitemap and 34 visual, font and code assets matched the audited bytes. Six slash redirects returned 308. Nine probes returned the branded HTTP 404, including private paths and both held case-study routes. |
+| Hosted Chromium | Seven direct routes loaded at the 390 px touch-emulated viewport. Core state taps, the menu and the two Lab controls worked with no unexpected page errors or external runtime requests. The private recording is `phase-4-5/staged-interaction-390.webm` under the evidence directory. |
+| Focused Firefox and WebKit | Playwright Firefox 159 and WebKit 27.2 passed the Core selection, reduced-motion print, keyboard menu, fold, plotter and circuit checks at 390 px on Windows. Firefox used WebGL2. WebKit displayed the static print in the sampled run. |
+| Protection | Signed-out requests to the candidate redirect to Vercel Authentication. Authorized verification used a temporary automation entry, which was revoked and confirmed absent. Standard project protection remains active. |
+| Stable production | The public alias stayed on `dpl_3o1MXgo2wrg33hcWwfn3xjfAZfF3`. SHA-256 hashes matched before and after for seven HTML routes, the branded 404, robots and sitemap. |
+
+The comparison sheets are `comparison-1440.jpg`, `comparison-390.jpg` and `exhibits-review.jpg` in the ignored evidence directory. **UNVERIFIED.** Physical phones, hardware GPU utilization, Safari on Apple hardware, full WCAG conformance, screen readers, field Web Vitals and remote CI. Review the protected candidate while signed into Vercel. A promotion decision and Phase 5 require separate owner approval.
