@@ -5,6 +5,7 @@ import { pageMetadata } from "@/lib/site-metadata";
 import { IndexIntro, Outbound } from "@/components/ui";
 import { cubeStudy } from "@/content/portfolio";
 import { displayDate } from "@/lib/date";
+import "@/styles/instruments.css";
 
 export const metadata = pageMetadata("/lab/", "Lab");
 
@@ -12,8 +13,14 @@ export default function Lab() {
   return (
     <div className="dark-surface index-page lab-page"><div className="container">
       <IndexIntro number="04" section="Lab" title="Engineering studies" />
-      <HarmonicPlotter />
-      <Switchboard />
+      <div className="lab-bench">
+        <nav className="lab-instrument-index" aria-label="Lab instruments">
+          <a href="#plotter-title"><span aria-hidden="true">01</span> Harmonic plotter</a>
+          <a href="#circuit-title"><span aria-hidden="true">02</span> Switchyard</a>
+        </nav>
+        <HarmonicPlotter />
+        <Switchboard />
+      </div>
       <article className="lab-specimen editorial-grid">
         <div className="specimen-text">
           <p className="meta">{cubeStudy.state} · <time dateTime={cubeStudy.date}>{displayDate(cubeStudy.date)}</time></p>

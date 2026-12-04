@@ -14,6 +14,12 @@ test("fine pointer feedback distinguishes work links and leaves the hit target i
   expect(await link.boundingBox()).toEqual(original);
   await page.keyboard.press("Tab");
   await expect(cursor).toBeHidden();
+  await expect.poll(() => link.evaluate(el => el.style.getPropertyValue("--magnet-x"))).toBe("");
+  await link.hover({ position: { x: 18, y: 12 } });
+  await expect(cursor).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(cursor).toBeHidden();
+  await expect.poll(() => link.evaluate(el => el.style.getPropertyValue("--magnet-x"))).toBe("");
 });
 
 test("the folding exhibit changes its projection with a keyboard-operable input", async ({ page }) => {

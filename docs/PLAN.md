@@ -62,6 +62,10 @@ The owner approved the expanded creative direction. Compare rendered procedural 
 
 **Local gate READY FOR CREATIVE REVIEW, 4 December 2026.** The local build passed all route, interaction, responsive and export privacy checks. The performance cost of the richer opening is logged alongside the before-and-after visual evidence. [Phase 4 verification](PROGRESS.md#creative-review-checkpoint)
 
+## Phase 4.5 · Finishing and staged review
+
+The owner conditionally accepted Phase 4 at `54d9d8c` and authorized a staged Vercel candidate. Refine the existing interface, measure the build using a repeatable mobile lab configuration and stage the audited static bytes on a deployment-specific HTTPS URL. The stable production alias remains assigned to its existing deployment. Creative approval and production promotion are separate owner decisions. [Phase 4.5 checkpoint](PROGRESS.md#2026-12-04--phase-45--finishing-and-staged-review)
+
 ## Phase 5 · Accessibility, performance and test hardening
 
 Run typecheck, lint, Vitest, production build, Playwright navigation and interaction coverage, and automated axe checks. Perform manual keyboard, reading order, focus, contrast and alternative-text checks against WCAG 2.2 AA. Test **360, 390, 768, 1024, 1440 and 1920 px** and document the browser, viewport and revision.

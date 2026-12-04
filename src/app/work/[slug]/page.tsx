@@ -8,6 +8,7 @@ import { Arrow, IndexIntro, Outbound } from "@/components/ui";
 import { projects } from "@/content/portfolio";
 import { chapters, destination, type Chapter, type Study } from "@/lib/evidence";
 import { pageMetadata } from "@/lib/site-metadata";
+import "@/styles/instruments.css";
 
 type Params = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;

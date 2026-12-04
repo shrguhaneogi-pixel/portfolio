@@ -36,11 +36,13 @@ export function ContextCursor() {
     let vy = 0;
     let visible = false;
     let magnet: HTMLElement | null = null;
+    let bounds: DOMRect | undefined;
 
     function clearMagnet() {
       magnet?.style.removeProperty("--magnet-x");
       magnet?.style.removeProperty("--magnet-y");
       magnet = null;
+      bounds = undefined;
     }
 
     function hide() {
@@ -86,7 +88,8 @@ export function ContextCursor() {
       }
       targetX = event.clientX;
       targetY = event.clientY;
-      surface.dataset.nearEdge = String(targetX > window.innerWidth - 92);
+      const nearEdge = String(targetX > window.innerWidth - 92);
+      if (surface.dataset.nearEdge !== nearEdge) surface.dataset.nearEdge = nearEdge;
       if (!visible) {
         x = targetX;
         y = targetY;
@@ -99,9 +102,10 @@ export function ContextCursor() {
       if (magnet !== nextMagnet) {
         clearMagnet();
         magnet = nextMagnet;
+        bounds = magnet?.getBoundingClientRect();
       }
-      if (magnet) {
-        const { left, top, width, height } = magnet.getBoundingClientRect();
+      if (magnet && bounds) {
+        const { left, top, width, height } = bounds;
         magnet.style.setProperty("--magnet-x", `${(targetX - left - width / 2) / width * 14}px`);
         magnet.style.setProperty("--magnet-y", `${(targetY - top - height / 2) / height * 14}px`);
       }
@@ -118,7 +122,9 @@ export function ContextCursor() {
     window.addEventListener("pointerup", release, options);
     window.addEventListener("pointercancel", hide, options);
     window.addEventListener("scroll", hide, options);
+    window.addEventListener("resize", hide, options);
     window.addEventListener("blur", hide, options);
+    window.addEventListener("pagehide", hide, options);
     document.documentElement.addEventListener("pointerleave", hide, options);
     document.addEventListener("visibilitychange", hide, options);
     document.addEventListener("keydown", hide, options);

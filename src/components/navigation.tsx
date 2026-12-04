@@ -25,15 +25,18 @@ export function Navigation({ resume }: { resume?: ResumeLink }) {
   }
 
   function items(mobile: boolean) {
+    const chapter = (index: number) => mobile && <span className="nav-chapter" aria-hidden="true">{String(index).padStart(2, "0")}</span>;
     return (
       <ul className="nav-items">
-        {navigation.map(({ href, label }) => (
+        {navigation.map(({ href, label }, index) => (
           <li key={href}>
-            <a href={href} aria-current={path.replace(/\/$/, "") === href.slice(0, -1) ? "page" : path.startsWith(href) ? "location" : undefined} onClick={mobile ? close : undefined}>{label}</a>
+            <a href={href} aria-current={path.replace(/\/$/, "") === href.slice(0, -1) ? "page" : path.startsWith(href) ? "location" : undefined} onClick={mobile ? close : undefined}>
+              {chapter(index + 1)}<span>{label}</span>{mobile && <Arrow />}
+            </a>
           </li>
         ))}
-        {resume && <li><a href={resume.href} onClick={mobile ? close : undefined}>{resume.label}</a></li>}
-        <li><a className="contact-link" href="#contact" onClick={mobile ? close : undefined}>Contact<Arrow diagonal /></a></li>
+        {resume && <li><a href={resume.href} onClick={mobile ? close : undefined}>{chapter(navigation.length + 1)}<span>{resume.label}</span>{mobile && <Arrow />}</a></li>}
+        <li><a className="contact-link" href="#contact" onClick={mobile ? close : undefined}>{chapter(navigation.length + (resume ? 2 : 1))}<span>Contact</span><Arrow diagonal /></a></li>
       </ul>
     );
   }
@@ -44,7 +47,7 @@ export function Navigation({ resume }: { resume?: ResumeLink }) {
       <details ref={disclosure} className="mobile-nav" onKeyDown={handleKey} onBlur={(event) => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
       }}>
-        <summary ref={trigger}>Menu<span className="menu-glyph" aria-hidden="true" /></summary>
+        <summary ref={trigger}><span className="menu-label">Menu</span><span className="menu-close-label">Close</span><span className="menu-glyph" aria-hidden="true" /></summary>
         {items(true)}
       </details>
     </nav>

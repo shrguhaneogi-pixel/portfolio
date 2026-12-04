@@ -316,3 +316,24 @@ The desktop name and assembly now occupy a common ruled field, with the last let
 The same Lighthouse configuration yielded 74–99 and 1.81–3.51 s LCP across three local baseline runs, with identical transfer bytes. The archived comparison remains 76 and 3.61 s. Instrumentation in headless Chrome identified context acquisition as a long task with the software renderer. Shader linking itself measured below the timer resolution. The phone backing buffer fell from 497 × 407 to 444 × 272. Physical GPU utilization remains unverified. See the ignored Phase 4.5 observations for raw values.
 
 Next action is the navigation, exhibition and Lab finishing pass. After checking those changes in the browser, rerun the full suite and privacy audit, measure the completed export and stage the audited artifact.
+
+### Local review checkpoint
+
+The cover checkpoint is `69b03b6`. The mobile disclosure now opens a numbered index with large destinations, a visible Close label and a bounded scroll area. Cursor cleanup clears the magnetic offset on keyboard input, reduced motion, resize and page exit. The controlled overlap retains a dark stroke behind the surname. The project openings and their simulations share oxide and manila surrounds. SlothSort's intake still is larger in the gallery. The Lab shares one instrument frame and a direct index for the plotter and Switchyard. Route-specific CSS keeps the instrument rules out of the homepage stylesheet.
+
+`npm run check` passed type checking, zero-warning lint, the 7 unit and 25 Chromium tests, and the production build with the link check. The six-width matrix passed for all seven routes and the branded 404. Tested axe states reported zero violations. The suite covered keyboard, touch emulation, reduced motion, absent and lost WebGL, no-script navigation, cursor cleanup, and the Lab controls. The export audit checked all 81 files. The original résumé, verification manifest and 26 reference screenshots matched their baseline fingerprints. Dependencies, licenses, and public asset files are unchanged. The delivery still uses the existing original renders and revision-pinned captures. [Asset provenance](ASSET_PROVENANCE.md)
+
+Lighthouse 13.7.0 used Headless Chrome 158 on Windows with simulated mobile throttling and the same uncompressed local preview. Each Phase 4.5 column reports the median of three runs. The earlier Phase 4 figure is an archived single run.
+
+| Mobile lab metric | Phase 3 archive | Phase 4 archive | Phase 4 fresh | Phase 4.5 |
+| --- | ---: | ---: | ---: | ---: |
+| Performance | 95 | 76 | 97 | 94 |
+| LCP | 1.23 s | 3.61 s | 1.81 s | 1.81 s |
+| Total Blocking Time | 241 ms | 555 ms | 178 ms | 268 ms |
+| Accessibility | 100 | 100 | 100 | 100 |
+| CLS | 0.0042 | 0 | 0.0015 | 0.0002 |
+| Transfer | 625,625 B | 728,061 B | 728,061 B | 727,912 B |
+
+All three finished runs met the 85 and 2.5 s targets. The scores ranged from 89 to 97. LCP stayed between 1.812 and 1.815 s. The controlled comparison shows stable LCP, higher median blocking time and lower layout shift. The original 76 was reproducible as a low result on the baseline, which ranged from 74 to 99 without changes to bytes. The lab does not establish a field speedup. The cover and navigation captures, instrument states, and raw samples are in the ignored Phase 4.5 evidence folder.
+
+Next action is the authenticated staged HTTPS review and a read-only recheck of the production alias. Focused Firefox and WebKit checks depend on the availability of their Playwright browser binaries.

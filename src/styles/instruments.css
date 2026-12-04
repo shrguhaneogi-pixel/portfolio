@@ -1,0 +1,133 @@
+.exhibit-skardela .index-intro h1 { view-transition-name: skardela-title; }
+.exhibit-slothsort .index-intro h1 { view-transition-name: slothsort-title; }
+.exhibition-study {
+  --bay: #54291f;
+  --bay-ink: #fff4e9;
+  --bay-muted: #f0c9b5;
+  --bay-rule: #b48471;
+  --bay-focus: #f9ffb6;
+}
+.exhibition-study.exhibit-slothsort {
+  --bay: #ded3b6;
+  --bay-ink: #292c24;
+  --bay-muted: #494b3c;
+  --bay-rule: #8b8066;
+  --bay-focus: #244908;
+}
+.exhibition-study .study-opening {
+  align-items: end;
+  background: var(--bay);
+  color: var(--bay-ink);
+  --ink: var(--bay-ink);
+  --muted: var(--bay-muted);
+  --divider: var(--bay-rule);
+  --focus: var(--bay-focus);
+  border-top: 3px solid var(--bay-rule);
+  padding: clamp(1.15rem, 3.2vw, 3.4rem);
+}
+.exhibition-study .study-opening .plate-field { border: 1px solid var(--bay-rule); }
+.exhibition-study .interactive-exhibit { border-top: 1px solid var(--bay-rule); }
+.exhibition-study .index-intro h1 { font-size: clamp(3.7rem, 8vw, 8.5rem); letter-spacing: -.081em; }
+.exhibition-study .study-neighbours { background: #ded3b6; color: #292c24; padding: clamp(1rem, 3.5vw, 3.5rem); align-items: center; }
+.exhibit-slothsort .study-neighbours { background: #54291f; color: #fff4e9; --muted: #f0c9b5; --focus: #f9ffb6; }
+.exhibition-study .adjacent-study strong { font-size: clamp(2rem, 5.5vw, 5.8rem); }
+
+/* The controls share touch-target sizes and focus treatment. Each instrument has a different drawing surface. */
+.interactive-exhibit, .lab-instrument {
+  display: grid; align-items: center; grid-template-columns: minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 3.7rem);
+  padding: clamp(1.1rem, 3.2vw, 3.4rem);
+}
+.interactive-exhibit { margin-block: 0 clamp(2.5rem, 6vw, 6.3rem); }
+.interactive-exhibit h2, .lab-instrument h2 { font-size: clamp(2.05rem, 4.4vw, 4.9rem); letter-spacing: -.07em; line-height: 1.02; margin: .6rem 0 1rem; }
+.interactive-exhibit p:not(.meta), .lab-instrument p:not(.meta) { max-width: 49ch; font-size: clamp(.94rem, 1.25vw, 1.08rem); }
+.fold-exhibit { background: #54291f; color: #fff4e9; --muted: #f0c9b5; --focus: #eeffb1; }
+.fold-stage { min-width: 0; position: relative; background: #783c2a; }
+.fold-drawing, .plot-paper svg, .circuit-map { display: block; width: 100%; height: auto; }
+.instrument-reading { position: absolute; bottom: .55rem; right: .75rem; color: #fff1df; font: 1rem var(--mono); }
+.exhibit-slider, .lab-dial { display: grid; gap: .32rem; width: min(100%, 19rem); margin-top: .85rem; font: .8rem/1.5 var(--mono); }
+.interact-controls input[type=range] { width: 100%; height: 30px; accent-color: currentColor; cursor: ew-resize; }
+.exhibit-buttons { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
+.exhibit-buttons button, .switch-controls button {
+  min-height: 44px; padding: .45rem .85rem; border: 1px solid currentColor; cursor: pointer; font: 500 .93rem/1.3 var(--display);
+}
+.exhibit-buttons button:hover { text-decoration: underline; text-underline-offset: .25em; }
+.interactive-exhibit :is(button,input):focus-visible, .lab-instrument :is(button,input):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.review-exhibit { background: #d6caaf; color: #292c24; --muted: #4a4c3d; --focus: #244908; }
+.review-desk { padding: clamp(.85rem, 2.5vw, 2rem); background: #ece4ce; box-shadow: 5px 5px 0 #b5a98e; }
+.review-ledger-title { font: 500 1.2rem/1.2 var(--display); border-bottom: 2px solid #464738; padding-bottom: .6rem; }
+.routing-bed { display: block; width: 100%; height: auto; margin-top: .65rem; background: #e4dbc1; border: 1px solid #b7ad8e; }
+.routing-bed text { font: 9.5px var(--mono); fill: #373b2a; }
+.ledger-slip { transform-origin: 0 0; }
+.review-ticket { display: flex; align-items: center; gap: .7rem; min-height: 5.2rem; border-bottom: 1px dashed #9b9279; }
+.review-ticket b, .review-ticket span:not(.file-glyph), .review-ticket label, .collision-control { display: block; font: .83rem/1.45 var(--mono); }
+.review-ticket b { font-weight: 600; margin-bottom: .18rem; }
+.review-ticket label, .collision-control { cursor: pointer; min-height: 32px; align-content: center; }
+.review-ticket input, .collision-control input { margin-right: .45rem; accent-color: #434f2f; }
+.collision-control { display: block; padding-top: .85rem; }
+.file-glyph { width: 29px; height: 35px; position: relative; flex: none; display: grid; align-content: center; gap: 3px; padding: 4px;
+  background: #fff8e9; border: 1px solid #4c4d3d; box-shadow: 2px 2px 0 #a39e81; transform: rotate(-5deg); }
+.file-glyph i { height: 1px; background: #7c7b65; }
+.review-desk[data-stage=review] .file-glyph { transform: translateX(3px) rotate(3deg); }
+.review-ticket[data-filed=true] .file-glyph { transform: translateX(7px) rotate(0); background: #c7d5a9; }
+.lab-bench { margin-bottom: clamp(2.25rem, 5vw, 4.8rem); border: 1px solid #66775e; background: #262e23; }
+.lab-instrument-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.5rem;
+  padding: .2rem clamp(1.1rem, 3.2vw, 3.4rem);
+  border-top: 2px solid var(--signal);
+  border-bottom: 1px solid #66775e;
+}
+.lab-instrument-index a { display: inline-flex; align-items: center; min-height: 44px; gap: .65rem; }
+.lab-instrument-index a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.lab-instrument-index span { color: var(--signal); font: .75rem var(--mono); }
+.lab-instrument {
+  --muted: #c2cfb5;
+  --focus: #deff87;
+  --control-rule: #65755d;
+  color: #f0f1dd;
+  border-bottom: 1px solid var(--control-rule);
+}
+.lab-instrument:last-child { border-bottom: 0; }
+.lab-instrument .meta { color: #bed0b4; }
+.lab-instrument :is(.plot-paper, .circuit-plate) { border: 1px solid var(--control-rule); }
+.plot-paper { min-width: 0; background: #edf0ed; border: 1px solid #8d9aad; }
+.plot-equation, .circuit-readout { display: flex; flex-wrap: wrap; gap: .6rem; padding: .62rem .85rem; border-top: 1px solid #93a0ad; font: .8rem/1.45 var(--mono); }
+.plot-equation i { font-style: normal; }
+.plot-equation { color: #162540; }
+.lab-dials { display: grid; gap: .35rem; margin-top: 1rem; }
+.lab-dial {
+  margin: 0; width: 100%; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 .7rem;
+  border-top: 1px solid var(--control-rule); padding-top: .25rem;
+}
+.lab-dial input { grid-column: 1/-1; accent-color: var(--signal); }
+.lab-dial output { font-variant-numeric: tabular-nums; color: var(--signal); }
+.instrument-switchboard { background: #20271d; }
+.circuit-plate { background: #23251f; border: 1px solid #686e5b; }
+.circuit-map text { font: 10px var(--mono); }
+.circuit-readout { color: #dbf4ad; border-color: #686e5b; }
+.switch-controls { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.15rem; }
+.switch-controls button { text-transform: capitalize; display: inline-flex; align-items: center; gap: .45rem; }
+.switch-controls button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.switch-controls button i { width: .5rem; height: .5rem; border: 1px solid currentColor; }
+.switch-controls button[aria-pressed=true] { color: #22271c; background: #c4f36b; border-color: #c4f36b; }
+.switch-controls button[aria-pressed=true] i { background: currentColor; }
+.switch-controls button span { font: .7rem var(--mono); text-transform: uppercase; }
+
+@media (max-width: 37.5rem) {
+  .exhibition-study .study-neighbours { flex-wrap: wrap; }
+}
+@media (min-width: 48rem) {
+  .interactive-exhibit, .lab-instrument { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+  .instrument-switchboard { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .instrument-switchboard .lab-instrument-copy { grid-column: 2; grid-row: 1; }
+  .instrument-switchboard .circuit-plate { grid-column: 1; grid-row: 1; }
+}
+@media (min-width: 64rem) {
+  .exhibition-study .study-opening > .exhibit-plate { grid-column: 6 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .file-glyph { transition: transform 260ms ease, background-color 200ms; }
+  .ledger-slip { transition: transform 420ms cubic-bezier(.18,.7,.25,1); }
+}
+@media (scripting: none) { .interact-controls { display: none; } }
