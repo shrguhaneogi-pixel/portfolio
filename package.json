@@ -1,41 +1,27 @@
 {
-  "name": "engineering-atelier",
-  "version": "0.1.0",
+  "name": "portfolio",
   "private": true,
-  "engines": {
-    "node": "26.x"
-  },
-  "packageManager": "npm@11.21.3",
+  "version": "0.0.0",
+  "type": "module",
   "scripts": {
-    "dev": "next dev --hostname 127.0.0.1",
-    "build": "next build && node scripts/check-export-links.mjs",
-    "preview": "node scripts/preview.mjs",
-    "typecheck": "next typegen && tsc --noEmit",
-    "lint": "eslint . --max-warnings=0",
-    "test:unit": "vitest run",
-    "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm run test:unit && npm run build && npm run test:e2e"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "next": "16.4.6",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "framer-motion": "^15.0.3",
+    "lenis": "^1.3.32",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.1",
-    "@next/eslint-plugin-next": "16.4.6",
-    "@playwright/test": "1.65.2",
-    "@tailwindcss/postcss": "4.3.5",
-    "@types/node": "24.19.4",
-    "@types/react": "19.3.3",
-    "@types/react-dom": "19.3.0",
-    "eslint": "10.16.0",
-    "eslint-plugin-react-hooks": "7.1.1",
-    "postcss": "8.5.34",
-    "sirv": "3.0.2",
-    "tailwindcss": "4.3.5",
-    "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0",
-    "vitest": "5.1.2"
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.6"
   }
 }
