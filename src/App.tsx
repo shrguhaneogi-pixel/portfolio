@@ -1,9 +1,220 @@
+import { useEffect, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
+import { ArrowUp, ArrowUpRight, Mail, Moon, Sun } from 'lucide-react'
+
+const github = 'https://github.com/shrguhaneogi-pixel'
+const linkedin = 'https://www.linkedin.com/in/shreyas-guha-neogi-71866037a/'
+const socials = [
+  { label: 'GitHub', href: github },
+  { label: 'LinkedIn', href: linkedin },
+  { label: 'X', href: 'https://x.com/ShrNeo72403' },
+]
+const projects = [
+  { title: 'HawkEye-git', detail: 'GitHub issue triage that keeps maintainers in control.', type: 'Developer tools', repo: 'HawkEye-git' },
+  { title: 'edgeProjDsgn', detail: 'Five decision tools for civic, climate, and agricultural systems.', type: 'Design systems', repo: 'edgeProjDsgn' },
+  { title: 'Proof of Skill', detail: 'Portable credentials for demonstrated technical skills.', type: 'Credentials', repo: 'proofOfSkill' },
+  { title: 'TenantPlus', detail: 'AI-assisted access to legal information.', type: 'Legal access', repo: 'TenantPlus' },
+  { title: 'Ambiguity Ledgers' },
+  { title: 'ToxicScript' },
+]
+const experience = [
+  { title: 'C0DE — Developers Community', role: 'Community representative', note: '@c0de_dev_comm' },
+  { title: 'Netaji Subhash Engineering College', role: 'B.Tech, Computer Science & Engineering', note: 'MAKAUT · Class of 2029' },
+  { title: 'SSoC 2026', role: 'Open source program', note: '2026' },
+]
+
+const frame = 'mx-auto w-full max-w-[1280px] sm:w-[calc(100%-3rem)] sm:border-x sm:border-hairline lg:w-[calc(100%-8rem)]'
+const meta = 'font-mono text-sm tracking-[0.08em] text-muted uppercase tabular-nums'
+const control = 'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 text-sm text-muted hover:text-primary focus-visible:outline-focus'
+const ist = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+})
+
+function ThemeButton() {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
+
+  function toggle() {
+    const next = !dark
+    setDark(next)
+    document.documentElement.classList.toggle('dark', next)
+    try {
+      localStorage.setItem('sgn-theme', next ? 'dark' : 'light')
+    } catch {
+      // The theme still works for this page when storage is blocked.
+    }
+  }
+
+  const Icon = dark ? Sun : Moon
+  return (
+    <button type="button" className={`${control} border-l border-hairline hover:bg-hover`} onClick={toggle} aria-label="Dark theme" aria-pressed={dark} title={dark ? 'Switch to light theme' : 'Switch to dark theme'}>
+      <Icon size={17} strokeWidth={1.25} aria-hidden="true" />
+    </button>
+  )
+}
+
+function KolkataClock() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const interval = window.setInterval(() => setNow(new Date()), 1000)
+    return () => window.clearInterval(interval)
+  }, [])
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-hairline px-5 py-4 font-mono text-sm tabular-nums sm:px-6">
+      <span className="inline-flex items-center gap-2.5 text-muted"><span className="size-2 rounded-full bg-accent" aria-hidden="true" />Kolkata, IN</span>
+      <span className="whitespace-nowrap"><time dateTime={now.toISOString()}>{ist.format(now)}</time> <span className="text-muted">IST</span></span>
+    </div>
+  )
+}
+
+function Portrait() {
+  const [failed, setFailed] = useState(false)
+  return (
+    <figure className="flex flex-col border-t border-hairline bg-elevated md:border-t-0 md:border-l">
+      <div className="relative isolate grid min-h-64 flex-1 place-items-center overflow-hidden px-6 pt-12 pb-8 md:min-h-[320px]">
+        <svg className="pointer-events-none absolute inset-0 size-full text-strong" width="100%" height="100%" aria-hidden="true">
+          <defs>
+            <pattern id="plate-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M24 0H0V24" fill="none" stroke="currentColor" strokeWidth="1" opacity=".48" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#plate-grid)" />
+          <line x1="0" y1="0" x2="100%" y2="100%" stroke="currentColor" strokeDasharray="4 6" />
+          <line x1="0" y1="100%" x2="100%" y2="0" stroke="currentColor" strokeDasharray="4 6" />
+          <line x1="50%" x2="50%" y1="0" y2="100%" stroke="currentColor" strokeDasharray="4 6" />
+          <line x1="0" x2="100%" y1="50%" y2="50%" stroke="currentColor" strokeDasharray="4 6" />
+          <circle cx="50%" cy="50%" r="106" fill="none" stroke="currentColor" />
+          <circle cx="50%" cy="50%" r="132" fill="none" stroke="currentColor" strokeDasharray="2 6" />
+        </svg>
+        <div className={`${meta} absolute inset-x-5 top-4 flex justify-between gap-2 sm:inset-x-6`}><span>Fig. 01</span><span>Portrait plate</span></div>
+        <div className="relative flex aspect-[6/5] w-full max-w-[245px] items-end justify-center border border-strong bg-canvas">
+          <span aria-hidden="true" className="absolute -inset-px bg-[linear-gradient(var(--text-muted),var(--text-muted)),linear-gradient(var(--text-muted),var(--text-muted)),linear-gradient(var(--text-muted),var(--text-muted)),linear-gradient(var(--text-muted),var(--text-muted))] bg-size-[8px_1px] bg-position-[left_top,right_top,left_bottom,right_bottom] bg-no-repeat" />
+          {failed ? (
+            <span role="img" aria-label="Shreyas Guha Neogi monogram" className="self-center font-mono text-4xl tracking-tight">SGN</span>
+          ) : (
+            <img src="/avatar.png" alt="Pixel-art portrait of Shreyas Guha Neogi" width="683" height="515" className="h-full w-full object-contain object-bottom" onError={() => setFailed(true)} />
+          )}
+        </div>
+        <span className={`${meta} absolute right-5 bottom-2 sm:right-6`}>22.57° N / 88.36° E</span>
+      </div>
+      <KolkataClock />
+    </figure>
+  )
+}
+
+function ProfileConsoleSlot() {
+  return <div id="profile-console-slot" hidden />
+}
+
+function SelectedWork() {
+  return (
+    <section id="work" aria-labelledby="work-heading" className="w-full border-t border-hairline">
+      <div className={frame}>
+        <header className="grid items-end gap-3 px-5 pt-8 pb-6 sm:px-8 md:grid-cols-[8fr_4fr] lg:px-10">
+          <div>
+            <p className={meta}>01 / Project index</p>
+            <h2 id="work-heading" className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Selected work</h2>
+          </div>
+          <p className={`${meta} md:text-right`}>06 entries</p>
+        </header>
+        <ol className="divide-y divide-hairline border-t border-hairline">
+          {projects.map(({ title, detail, type, repo }, index) => {
+            const content = <>
+              <span className={`${meta} pt-0.5`}>{String(index + 1).padStart(2, '0')}</span>
+              <div className="min-w-0">
+                <h3 className="text-lg font-medium tracking-tight break-words sm:text-xl">{title}</h3>
+                {detail && <p className="mt-0.5 max-w-[62ch] text-sm leading-relaxed text-muted">{detail}</p>}
+              </div>
+              {type && <span className="col-start-2 font-mono text-sm text-muted sm:col-start-auto">{type}</span>}
+              {repo && <ArrowUpRight size={17} strokeWidth={1.25} className="col-start-3 row-start-1 justify-self-end sm:col-start-4" aria-hidden="true" />}
+            </>
+            const row = 'grid min-h-16 grid-cols-[1.75rem_minmax(0,1fr)_1.25rem] items-baseline gap-x-3 gap-y-1 px-5 py-3.5 sm:grid-cols-[2.5rem_minmax(0,8fr)_minmax(0,4fr)_1.25rem] sm:gap-x-4 sm:px-8 lg:px-10'
+            return (
+              <li key={title}>
+                {repo ? <a href={`${github}/${repo}`} className={`${row} hover:bg-hover focus-visible:-outline-offset-2`}>{content}</a> : <div className={row}>{content}</div>}
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+function Experience() {
+  return (
+    <section id="experience" aria-labelledby="experience-heading" className="w-full border-t border-hairline">
+      <div className={`${frame} grid md:grid-cols-[4fr_8fr]`}>
+        <header className="px-5 py-7 sm:px-8 lg:px-10">
+          <p className={meta}>02 / Background</p>
+          <h2 id="experience-heading" className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Experience</h2>
+        </header>
+        <ul className="divide-y divide-hairline border-t border-hairline md:border-t-0 md:border-l">
+          {experience.map(({ title, role, note }) => (
+            <li key={title} className="grid gap-1.5 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4 sm:px-8 lg:px-10">
+              <div>
+                <h3 className="font-medium">{title}</h3>
+                <p className="mt-0.5 max-w-[62ch] text-sm text-muted">{role}</p>
+              </div>
+              <p className="font-mono text-sm text-muted tabular-nums">{note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
 export default function App() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="font-sans text-3xl font-medium tracking-tight text-[var(--color-text)]">
-        Portfolio
-      </h1>
-    </main>
+    <MotionConfig reducedMotion="user">
+      <div id="top" className="min-h-screen overflow-x-clip bg-canvas">
+        <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-canvas focus:p-3">Skip to content</a>
+        <header className="w-full border-b border-hairline">
+          <div className={`${frame} flex min-h-15 items-stretch justify-between gap-2 pl-5 sm:pl-8 lg:pl-10`}>
+            <a href="#top" className={`${control} gap-3 font-mono font-medium tracking-[0.06em] text-primary`} aria-label="Shreyas Guha Neogi, back to top">
+              <span className="grid size-8 place-items-center border border-strong" aria-hidden="true">S</span>
+              <span className="hidden sm:inline">SGN / PORTFOLIO</span>
+            </a>
+            <nav aria-label="Main navigation" className="flex items-stretch gap-2 sm:gap-5">
+              <a href="#work" className={`${control} px-1`}>Work</a>
+              <a href="#experience" className={`${control} px-1`}>Experience</a>
+              <ThemeButton />
+            </nav>
+          </div>
+        </header>
+        <main id="content" tabIndex={-1}>
+          <section aria-labelledby="hero-heading" className={`${frame} grid md:grid-cols-[7fr_5fr]`}>
+            <div className="flex flex-col justify-center px-5 pt-10 pb-6 sm:px-8 md:pt-12 md:pb-8 lg:px-10">
+              <p className={meta}>Index / Personal portfolio</p>
+              <h1 id="hero-heading" className="mt-5 text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.02] font-medium tracking-[-0.035em]">Shreyas<br />Guha Neogi</h1>
+              <p className="mt-5 max-w-[62ch] text-base leading-relaxed text-muted sm:text-lg">
+                I build web systems and tools for developers. I study Computer Science &amp; Engineering at NSEC (MAKAUT), class of 2029, and represent C0DE — Developers Community.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-x-4 border-t border-hairline pt-1 sm:gap-x-5">
+                {socials.map(({ label, href }) => (
+                  <a key={label} href={href} className={control}>{label}<ArrowUpRight size={14} strokeWidth={1.25} aria-hidden="true" /></a>
+                ))}
+                <a href="#contact" className={control}><Mail size={15} strokeWidth={1.25} aria-hidden="true" />Contact</a>
+              </div>
+            </div>
+            <Portrait />
+          </section>
+          <ProfileConsoleSlot />
+          <SelectedWork />
+          <Experience />
+        </main>
+        <footer id="contact" className="w-full border-t border-hairline">
+          <div className={`${frame} flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-3 sm:px-8 lg:px-10`}>
+            <p className="font-mono text-sm text-muted">© {new Date().getFullYear()} Shreyas Guha Neogi</p>
+            <div className="flex flex-wrap gap-x-5">
+              <a href={linkedin} className={control}>Message on LinkedIn <ArrowUpRight size={14} strokeWidth={1.25} aria-hidden="true" /></a>
+              <a href="#top" className={control}>Back to top <ArrowUp size={14} strokeWidth={1.25} aria-hidden="true" /></a>
+            </div>
+            <div id="playgroundSlot" hidden />
+          </div>
+        </footer>
+      </div>
+    </MotionConfig>
   )
 }

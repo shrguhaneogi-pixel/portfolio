@@ -1,34 +1,60 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  color-scheme: light dark;
-  --color-bg: #f5f4f0;
-  --color-surface: #eceae4;
-  --color-text: #111112;
-  --color-muted: #5a5a60;
-  --color-accent: #3da672;
+  color-scheme: light;
+  --bg-canvas: #F5F4F0;
+  --bg-elevated: #ECEAE4;
+  --bg-hover: #E3E0D8;
+  --border-hairline: rgba(11,11,12,0.09);
+  --border-strong: rgba(11,11,12,0.18);
+  --text-primary: #111112;
+  --text-muted: #5A5A60;
+  --accent: #23784E;
+  --focus-ring: rgba(17,17,18,0.45);
+  --glass-bg: rgba(245,244,240,0.72);
+  --glass-border: rgba(11,11,12,0.08);
+  --glass-highlight: inset 0 1px 0 rgba(255,255,255,0.75);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #0B0B0C;
+  --bg-elevated: #111113;
+  --bg-hover: #18181B;
+  --border-hairline: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.16);
+  --text-primary: #F3F3F1;
+  --text-muted: #8E8E93;
+  --accent: #3DA672;
+  --focus-ring: rgba(243,243,241,0.55);
+  --glass-bg: rgba(17,17,19,0.72);
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-highlight: inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-elevated: var(--bg-elevated);
+  --color-hover: var(--bg-hover);
+  --color-hairline: var(--border-hairline);
+  --color-strong: var(--border-strong);
+  --color-primary: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-focus: var(--focus-ring);
   --font-sans: "Geist", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #0b0b0c;
-    --color-surface: #111113;
-    --color-text: #f3f3f1;
-    --color-muted: #8e8e93;
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-primary;
   }
-}
 
-html,
-body,
-#root {
-  min-height: 100%;
-}
-
-body {
-  margin: 0;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
 }
