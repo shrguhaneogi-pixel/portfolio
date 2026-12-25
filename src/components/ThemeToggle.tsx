@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
-import type { MouseEvent } from 'react'
+import type { MouseEvent, Ref } from 'react'
 import { flushSync } from 'react-dom'
 import { Moon, Sun } from 'lucide-react'
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ buttonRef }: { buttonRef?: Ref<HTMLButtonElement> }) {
   const root = document.documentElement
   const [dark, setDark] = useState(() => root.classList.contains('dark'))
   const switching = useRef(false)
@@ -42,7 +42,7 @@ export default function ThemeToggle() {
 
   return (
     <div className="group relative flex">
-      <button type="button" className="inline-flex min-h-11 min-w-11 items-center justify-center border-l border-hairline text-muted hover:bg-hover hover:text-primary" onClick={toggle} aria-label="Dark theme" aria-pressed={dark}>
+      <button ref={buttonRef} type="button" className="inline-flex min-h-11 min-w-11 items-center justify-center border-l border-hairline text-muted hover:bg-hover hover:text-primary" onClick={toggle} aria-label="Dark theme" aria-pressed={dark}>
         <Icon size={17} strokeWidth={1.25} aria-hidden="true" />
       </button>
       <span aria-hidden="true" className="glass-surface pointer-events-none absolute top-full right-2 z-10 mt-2 w-max px-3 py-2 font-mono text-sm text-primary opacity-0 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100">{label}</span>

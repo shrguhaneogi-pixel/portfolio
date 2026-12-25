@@ -1,11 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, MotionConfig, useScroll } from 'framer-motion'
-import { ArrowUp, ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Mail, Search } from 'lucide-react'
 import LenisProvider from './components/LenisProvider'
 import ReactiveCursor from './components/ReactiveCursor'
 import ThemeToggle from './components/ThemeToggle'
+import ProfileConsole, { consoleTabs } from './components/ProfileConsole'
+import type { ConsoleKey } from './components/ProfileConsole'
+import CommandPalette from './components/CommandPalette'
+import type { PaletteCommand } from './components/CommandPalette'
+import { githubHandle } from './data/githubFallback'
 
-const github = 'https://github.com/shrguhaneogi-pixel'
+const github = `https://github.com/${githubHandle}`
+const contact: { email?: string } = {}
 const linkedin = 'https://www.linkedin.com/in/shreyas-guha-neogi-71866037a/'
 const socials = [
   { label: 'GitHub', href: github },
@@ -88,8 +94,23 @@ function Portrait() {
   )
 }
 
-function ProfileConsoleSlot() {
-  return <div id="profile-console-slot" hidden />
+function ProfileConsoleSlot({ active, select, openPalette }: { active: ConsoleKey; select: (tab: ConsoleKey) => void; openPalette: () => void }) {
+  return (
+    <section id="profile-console-slot" tabIndex={-1} aria-labelledby="console-heading" className="w-full border-t border-hairline">
+      <div className={`${frame} grid gap-5 px-5 py-7 sm:px-8 md:grid-cols-[4fr_8fr] md:gap-8 lg:px-10`}>
+        <header>
+          <p className={meta}>01 / Developer profile</p>
+          <h2 id="console-heading" className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Profile console</h2>
+          <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-muted">Four views of my work and background. Use the keycaps or open the command palette.</p>
+          <button type="button" onClick={openPalette} aria-haspopup="dialog" aria-controls="command-palette" className={`${control} mt-2 font-mono`}>
+            <Search size={16} strokeWidth={1.25} aria-hidden="true" /> <kbd className="border border-strong px-2 py-0.5">⌘ / Ctrl K</kbd>
+            <span className="sr-only">Open command palette</span>
+          </button>
+        </header>
+        <ProfileConsole active={active} select={select} projects={projects} openPalette={openPalette} />
+      </div>
+    </section>
+  )
 }
 
 function SelectedWork() {
@@ -98,7 +119,7 @@ function SelectedWork() {
       <div className={frame}>
         <header className="grid items-end gap-3 px-5 pt-8 pb-6 sm:px-8 md:grid-cols-[8fr_4fr] lg:px-10">
           <div>
-            <p className={meta}>01 / Project index</p>
+            <p className={meta}>02 / Project index</p>
             <h2 id="work-heading" className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Selected work</h2>
           </div>
           <p className={`${meta} md:text-right`}>06 entries</p>
@@ -116,7 +137,7 @@ function SelectedWork() {
             </>
             const row = 'grid min-h-16 grid-cols-[1.75rem_minmax(0,1fr)_1.25rem] items-baseline gap-x-3 gap-y-1 px-5 py-3.5 sm:grid-cols-[2.5rem_minmax(0,8fr)_minmax(0,4fr)_1.25rem] sm:gap-x-4 sm:px-8 lg:px-10'
             return (
-              <li key={title}>
+              <li key={title} id={`project-${index + 1}`}>
                 {repo ? <a href={`${github}/${repo}`} data-cursor="view" className={`${row} hover:bg-hover focus-visible:-outline-offset-2`}>{content}</a> : <div className={row}>{content}</div>}
               </li>
             )
@@ -132,7 +153,7 @@ function Experience() {
     <section id="experience" aria-labelledby="experience-heading" className="w-full border-t border-hairline">
       <div className={`${frame} grid md:grid-cols-[4fr_8fr]`}>
         <header className="px-5 py-7 sm:px-8 lg:px-10">
-          <p className={meta}>02 / Background</p>
+          <p className={meta}>03 / Background</p>
           <h2 id="experience-heading" className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Experience</h2>
         </header>
         <ul className="divide-y divide-hairline border-t border-hairline md:border-t-0 md:border-l">
@@ -152,6 +173,51 @@ function Experience() {
 }
 
 function Portfolio() {
+  const [tab, selectTab] = useState<ConsoleKey>('q')
+  const [paletteOpen, setPaletteOpen] = useState(false)
+  const [notice, setNotice] = useState('')
+  const theme = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!notice) return
+    const timeout = window.setTimeout(() => setNotice(''), 4500)
+    return () => window.clearTimeout(timeout)
+  }, [notice])
+
+  function jump(id: string) {
+    const element = document.getElementById(id)
+    if (!element) return
+    if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`)
+    if (!element.hasAttribute('tabindex')) {
+      element.tabIndex = -1
+      element.addEventListener('blur', () => element.removeAttribute('tabindex'), { once: true })
+    }
+    element.scrollIntoView({ block: 'start' })
+    element.focus({ preventScroll: true })
+  }
+
+  async function copy(value: string, label: string) {
+    try {
+      await navigator.clipboard.writeText(value)
+      setNotice(`${label} copied.`)
+    } catch {
+      setNotice(`Clipboard unavailable. ${label}: ${value}`)
+    }
+  }
+
+  const commands: PaletteCommand[] = [
+    ...[
+      ['Home', 'top'], ['Profile console', 'profile-console-slot'], ['Selected work', 'work'],
+      ['Experience', 'experience'], ['Contact', 'contact'],
+    ].map(([label, id]) => ({ label: `Jump to ${label}`, group: 'Navigate', run: () => jump(id) })),
+    ...consoleTabs.map(({ key, label }) => ({ label: `Switch to ${label}`, group: 'Console', run: () => { selectTab(key); jump('profile-console-slot') } })),
+    { label: 'Toggle theme', group: 'Display', run: () => theme.current?.click() },
+    { label: 'Copy GitHub handle', group: 'Clipboard', run: () => { void copy(githubHandle, 'GitHub handle') } },
+    { label: 'Copy email', group: 'Clipboard', run: () => { if (contact.email) void copy(contact.email, 'Email'); else setNotice('No public email listed. Use LinkedIn to get in touch.') } },
+    ...projects.map(({ title, repo }, index) => repo
+      ? { label: `Open ${title}`, group: 'Project', run: () => { window.open(`${github}/${repo}`, '_blank', 'noopener,noreferrer') } }
+      : { label: `Find ${title}`, group: 'Project', run: () => jump(`project-${index + 1}`) }),
+  ]
+
   return (
       <div id="top" className="min-h-screen overflow-x-clip bg-canvas">
         <ScrollProgress />
@@ -166,7 +232,8 @@ function Portfolio() {
             <nav aria-label="Main navigation" className="flex items-stretch gap-2 sm:gap-5">
               <a href="#work" className={`${control} px-1`}>Work</a>
               <a href="#experience" className={`${control} px-1`}>Experience</a>
-              <ThemeToggle />
+              <button type="button" aria-label="Open command palette" aria-haspopup="dialog" aria-controls="command-palette" aria-keyshortcuts="Meta+K Control+K" onClick={() => setPaletteOpen(true)} className={control}><Search size={17} strokeWidth={1.25} aria-hidden="true" /></button>
+              <ThemeToggle buttonRef={theme} />
             </nav>
           </div>
         </header>
@@ -187,7 +254,7 @@ function Portfolio() {
             </div>
             <Portrait />
           </section>
-          <ProfileConsoleSlot />
+          <ProfileConsoleSlot active={tab} select={selectTab} openPalette={() => setPaletteOpen(true)} />
           <SelectedWork />
           <Experience />
         </main>
@@ -201,6 +268,10 @@ function Portfolio() {
             <div id="playgroundSlot" hidden />
           </div>
         </footer>
+        <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} commands={commands} />
+        <div role="status" className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex justify-center">
+          {notice && <p className="border border-strong bg-elevated px-4 py-3 text-sm text-primary wrap-anywhere">{notice}</p>}
+        </div>
       </div>
   )
 }
