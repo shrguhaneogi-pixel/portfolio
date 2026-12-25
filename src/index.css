@@ -48,6 +48,24 @@
   --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 
+@utility glass-surface {
+  @apply border backdrop-blur-xl;
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-highlight);
+}
+
+.theme-reveal::view-transition {
+  pointer-events: none;
+}
+
+.theme-reveal::view-transition-group(root),
+.theme-reveal::view-transition-old(root),
+.theme-reveal::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 @layer base {
   body {
     @apply bg-canvas font-sans text-primary;

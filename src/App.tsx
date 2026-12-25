@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
-import { MotionConfig } from 'framer-motion'
-import { ArrowUp, ArrowUpRight, Mail, Moon, Sun } from 'lucide-react'
+import { motion, MotionConfig, useScroll } from 'framer-motion'
+import { ArrowUp, ArrowUpRight, Mail } from 'lucide-react'
+import LenisProvider from './components/LenisProvider'
+import ReactiveCursor from './components/ReactiveCursor'
+import ThemeToggle from './components/ThemeToggle'
 
 const github = 'https://github.com/shrguhaneogi-pixel'
 const linkedin = 'https://www.linkedin.com/in/shreyas-guha-neogi-71866037a/'
@@ -30,26 +33,9 @@ const ist = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
 })
 
-function ThemeButton() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
-
-  function toggle() {
-    const next = !dark
-    setDark(next)
-    document.documentElement.classList.toggle('dark', next)
-    try {
-      localStorage.setItem('sgn-theme', next ? 'dark' : 'light')
-    } catch {
-      // The theme still works for this page when storage is blocked.
-    }
-  }
-
-  const Icon = dark ? Sun : Moon
-  return (
-    <button type="button" className={`${control} border-l border-hairline hover:bg-hover`} onClick={toggle} aria-label="Dark theme" aria-pressed={dark} title={dark ? 'Switch to light theme' : 'Switch to dark theme'}>
-      <Icon size={17} strokeWidth={1.25} aria-hidden="true" />
-    </button>
-  )
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll()
+  return <motion.div aria-hidden="true" data-scroll-progress className="pointer-events-none fixed inset-x-0 top-0 z-40 h-px origin-left bg-primary" style={{ scaleX: scrollYProgress }} />
 }
 
 function KolkataClock() {
@@ -131,7 +117,7 @@ function SelectedWork() {
             const row = 'grid min-h-16 grid-cols-[1.75rem_minmax(0,1fr)_1.25rem] items-baseline gap-x-3 gap-y-1 px-5 py-3.5 sm:grid-cols-[2.5rem_minmax(0,8fr)_minmax(0,4fr)_1.25rem] sm:gap-x-4 sm:px-8 lg:px-10'
             return (
               <li key={title}>
-                {repo ? <a href={`${github}/${repo}`} className={`${row} hover:bg-hover focus-visible:-outline-offset-2`}>{content}</a> : <div className={row}>{content}</div>}
+                {repo ? <a href={`${github}/${repo}`} data-cursor="view" className={`${row} hover:bg-hover focus-visible:-outline-offset-2`}>{content}</a> : <div className={row}>{content}</div>}
               </li>
             )
           })}
@@ -165,10 +151,11 @@ function Experience() {
   )
 }
 
-export default function App() {
+function Portfolio() {
   return (
-    <MotionConfig reducedMotion="user">
       <div id="top" className="min-h-screen overflow-x-clip bg-canvas">
+        <ScrollProgress />
+        <ReactiveCursor />
         <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-canvas focus:p-3">Skip to content</a>
         <header className="w-full border-b border-hairline">
           <div className={`${frame} flex min-h-15 items-stretch justify-between gap-2 pl-5 sm:pl-8 lg:pl-10`}>
@@ -179,7 +166,7 @@ export default function App() {
             <nav aria-label="Main navigation" className="flex items-stretch gap-2 sm:gap-5">
               <a href="#work" className={`${control} px-1`}>Work</a>
               <a href="#experience" className={`${control} px-1`}>Experience</a>
-              <ThemeButton />
+              <ThemeToggle />
             </nav>
           </div>
         </header>
@@ -215,6 +202,15 @@ export default function App() {
           </div>
         </footer>
       </div>
+  )
+}
+
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user" transition={{ ease: [0.22, 1, 0.36, 1] }}>
+      <LenisProvider>
+        <Portfolio />
+      </LenisProvider>
     </MotionConfig>
   )
 }
