@@ -9,6 +9,9 @@ import type { ConsoleKey } from './components/ProfileConsole'
 import CommandPalette from './components/CommandPalette'
 import type { PaletteCommand } from './components/CommandPalette'
 import { githubHandle } from './data/githubFallback'
+import PlaygroundStrip from './components/PlaygroundStrip'
+import FloatingDock from './components/FloatingDock'
+import { CraftNote, useCraftNotes } from './components/CraftNotes'
 
 const github = `https://github.com/${githubHandle}`
 const contact: { email?: string } = {}
@@ -94,7 +97,7 @@ function Portrait() {
   )
 }
 
-function ProfileConsoleSlot({ active, select, openPalette }: { active: ConsoleKey; select: (tab: ConsoleKey) => void; openPalette: () => void }) {
+function ProfileConsoleSlot({ active, select, openPalette, notes }: { active: ConsoleKey; select: (tab: ConsoleKey) => void; openPalette: () => void; notes: boolean }) {
   return (
     <section id="profile-console-slot" tabIndex={-1} aria-labelledby="console-heading" className="w-full border-t border-hairline">
       <div className={`${frame} grid gap-5 px-5 py-7 sm:px-8 md:grid-cols-[4fr_8fr] md:gap-8 lg:px-10`}>
@@ -106,6 +109,7 @@ function ProfileConsoleSlot({ active, select, openPalette }: { active: ConsoleKe
             <Search size={16} strokeWidth={1.25} aria-hidden="true" /> <kbd className="border border-strong px-2 py-0.5">⌘ / Ctrl K</kbd>
             <span className="sr-only">Open command palette</span>
           </button>
+          {notes && <CraftNote pin="console" />}
         </header>
         <ProfileConsole active={active} select={select} projects={projects} openPalette={openPalette} />
       </div>
@@ -176,6 +180,7 @@ function Portfolio() {
   const [tab, selectTab] = useState<ConsoleKey>('q')
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [notice, setNotice] = useState('')
+  const [notes, toggleNotes] = useCraftNotes()
   const theme = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (!notice) return
@@ -251,25 +256,29 @@ function Portfolio() {
                 ))}
                 <a href="#contact" className={control}><Mail size={15} strokeWidth={1.25} aria-hidden="true" />Contact</a>
               </div>
+              {notes && <CraftNote pin="portrait" />}
             </div>
             <Portrait />
           </section>
-          <ProfileConsoleSlot active={tab} select={selectTab} openPalette={() => setPaletteOpen(true)} />
+          <ProfileConsoleSlot active={tab} select={selectTab} openPalette={() => setPaletteOpen(true)} notes={notes} />
           <SelectedWork />
           <Experience />
         </main>
-        <footer id="contact" className="w-full border-t border-hairline">
+        <footer id="contact" className="w-full border-t border-hairline pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
+          <div id="playgroundSlot" className="w-full border-b border-hairline">
+            <div className={frame}><PlaygroundStrip notes={notes} /></div>
+          </div>
           <div className={`${frame} flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-3 sm:px-8 lg:px-10`}>
             <p className="font-mono text-sm text-muted">© {new Date().getFullYear()} Shreyas Guha Neogi</p>
             <div className="flex flex-wrap gap-x-5">
               <a href={linkedin} className={control}>Message on LinkedIn <ArrowUpRight size={14} strokeWidth={1.25} aria-hidden="true" /></a>
               <a href="#top" className={control}>Back to top <ArrowUp size={14} strokeWidth={1.25} aria-hidden="true" /></a>
             </div>
-            <div id="playgroundSlot" hidden />
           </div>
         </footer>
+        <FloatingDock openPalette={() => setPaletteOpen(true)} notes={notes} toggleNotes={toggleNotes} />
         <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} commands={commands} />
-        <div role="status" className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex justify-center">
+        <div role="status" className="pointer-events-none fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 flex justify-center">
           {notice && <p className="border border-strong bg-elevated px-4 py-3 text-sm text-primary wrap-anywhere">{notice}</p>}
         </div>
       </div>
