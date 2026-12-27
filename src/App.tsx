@@ -12,6 +12,9 @@ import { githubHandle } from './data/githubFallback'
 import PlaygroundStrip from './components/PlaygroundStrip'
 import FloatingDock from './components/FloatingDock'
 import { CraftNote, useCraftNotes } from './components/CraftNotes'
+import ProjectDrawer, { ProjectSchematic } from './components/ProjectDrawer'
+import { projects } from './data/projects'
+import type { Project } from './data/projects'
 
 const github = `https://github.com/${githubHandle}`
 const contact: { email?: string } = {}
@@ -20,14 +23,6 @@ const socials = [
   { label: 'GitHub', href: github },
   { label: 'LinkedIn', href: linkedin },
   { label: 'X', href: 'https://x.com/ShrNeo72403' },
-]
-const projects = [
-  { title: 'HawkEye-git', detail: 'GitHub issue triage that keeps maintainers in control.', type: 'Developer tools', repo: 'HawkEye-git' },
-  { title: 'edgeProjDsgn', detail: 'Five decision tools for civic, climate, and agricultural systems.', type: 'Design systems', repo: 'edgeProjDsgn' },
-  { title: 'Proof of Skill', detail: 'Portable credentials for demonstrated technical skills.', type: 'Credentials', repo: 'proofOfSkill' },
-  { title: 'TenantPlus', detail: 'AI-assisted access to legal information.', type: 'Legal access', repo: 'TenantPlus' },
-  { title: 'Ambiguity Ledgers' },
-  { title: 'ToxicScript' },
 ]
 const experience = [
   { title: 'C0DE — Developers Community', role: 'Community representative', note: '@c0de_dev_comm' },
@@ -103,7 +98,7 @@ function ProfileConsoleSlot({ active, select, openPalette, notes }: { active: Co
       <div className={`${frame} grid gap-5 px-5 py-7 sm:px-8 md:grid-cols-[4fr_8fr] md:gap-8 lg:px-10`}>
         <header>
           <p className={meta}>01 / Developer profile</p>
-          <h2 id="console-heading" className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Profile console</h2>
+          <h2 style={{ fontFamily: "\"Geist Mono\"" }} id="console-heading" className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Profile console</h2>
           <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-muted">Four views of my work and background. Use the keycaps or open the command palette.</p>
           <button type="button" onClick={openPalette} aria-haspopup="dialog" aria-controls="command-palette" className={`${control} mt-2 font-mono`}>
             <Search size={16} strokeWidth={1.25} aria-hidden="true" /> <kbd className="border border-strong px-2 py-0.5">⌘ / Ctrl K</kbd>
@@ -117,35 +112,37 @@ function ProfileConsoleSlot({ active, select, openPalette, notes }: { active: Co
   )
 }
 
-function SelectedWork() {
+function SelectedWork({ openProject }: { openProject: (project: Project) => void }) {
   return (
     <section id="work" aria-labelledby="work-heading" className="w-full border-t border-hairline">
       <div className={frame}>
         <header className="grid items-end gap-3 px-5 pt-8 pb-6 sm:px-8 md:grid-cols-[8fr_4fr] lg:px-10">
           <div>
             <p className={meta}>02 / Project index</p>
-            <h2 id="work-heading" className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Selected work</h2>
+            <h2 style={{ fontFamily: "\"Geist Mono\"" }} id="work-heading" className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Selected work</h2>
           </div>
-          <p className={`${meta} md:text-right`}>06 entries</p>
+          <p className={`${meta} md:text-right`}>{String(projects.length).padStart(2, '0')} entries</p>
         </header>
         <ol className="divide-y divide-hairline border-t border-hairline">
-          {projects.map(({ title, detail, type, repo }, index) => {
-            const content = <>
-              <span className={`${meta} pt-0.5`}>{String(index + 1).padStart(2, '0')}</span>
-              <div className="min-w-0">
-                <h3 className="text-lg font-medium tracking-tight break-words sm:text-xl">{title}</h3>
-                {detail && <p className="mt-0.5 max-w-[62ch] text-sm leading-relaxed text-muted">{detail}</p>}
-              </div>
-              {type && <span className="col-start-2 font-mono text-sm text-muted sm:col-start-auto">{type}</span>}
-              {repo && <ArrowUpRight size={17} strokeWidth={1.25} className="col-start-3 row-start-1 justify-self-end sm:col-start-4" aria-hidden="true" />}
-            </>
-            const row = 'grid min-h-16 grid-cols-[1.75rem_minmax(0,1fr)_1.25rem] items-baseline gap-x-3 gap-y-1 px-5 py-3.5 sm:grid-cols-[2.5rem_minmax(0,8fr)_minmax(0,4fr)_1.25rem] sm:gap-x-4 sm:px-8 lg:px-10'
-            return (
-              <li key={title} id={`project-${index + 1}`}>
-                {repo ? <a href={`${github}/${repo}`} data-cursor="view" className={`${row} hover:bg-hover focus-visible:-outline-offset-2`}>{content}</a> : <div className={row}>{content}</div>}
-              </li>
-            )
-          })}
+          {projects.map((project, index) => (
+            <li key={project.id}>
+              <button type="button" aria-labelledby={`work-title-${project.id}`} aria-haspopup="dialog" aria-controls="project-drawer" data-cursor="view" onClick={() => openProject(project)}
+                className="grid min-h-22 w-full grid-cols-[1.5rem_minmax(0,1fr)_3rem_1rem] items-center gap-2 px-5 py-4 text-left hover:bg-hover focus-visible:-outline-offset-2 sm:grid-cols-[2rem_minmax(0,8fr)_minmax(0,4fr)_5.5rem_1.25rem] sm:gap-4 sm:px-8 lg:px-10">
+                <span className={`${meta} self-start pt-1`} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span className="min-w-0">
+                  <span id={`work-title-${project.id}`} className="block truncate text-lg font-medium tracking-tight sm:text-xl" title={project.title}>{project.title}</span>
+                  <span className="mt-0.5 block max-w-[62ch] text-sm leading-relaxed text-muted">{project.detail}</span>
+                  <span className="mt-1 block font-mono text-sm text-muted sm:hidden">{project.status}</span>
+                </span>
+                <span className="hidden min-w-0 sm:block">
+                  <span className="block font-mono text-sm text-primary">{project.status}</span>
+                  <span className="mt-1 block font-mono text-sm leading-relaxed text-muted">{project.stack.slice(0, 2).join(' · ')}</span>
+                </span>
+                <ProjectSchematic project={project} className="h-auto w-full text-muted" />
+                <ArrowUpRight size={17} strokeWidth={1.25} className="justify-self-end" aria-hidden="true" />
+              </button>
+            </li>
+          ))}
         </ol>
       </div>
     </section>
@@ -179,6 +176,7 @@ function Experience() {
 function Portfolio() {
   const [tab, selectTab] = useState<ConsoleKey>('q')
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [project, setProject] = useState<Project | null>(null)
   const [notice, setNotice] = useState('')
   const [notes, toggleNotes] = useCraftNotes()
   const theme = useRef<HTMLButtonElement>(null)
@@ -218,15 +216,14 @@ function Portfolio() {
     { label: 'Toggle theme', group: 'Display', run: () => theme.current?.click() },
     { label: 'Copy GitHub handle', group: 'Clipboard', run: () => { void copy(githubHandle, 'GitHub handle') } },
     { label: 'Copy email', group: 'Clipboard', run: () => { if (contact.email) void copy(contact.email, 'Email'); else setNotice('No public email listed. Use LinkedIn to get in touch.') } },
-    ...projects.map(({ title, repo }, index) => repo
-      ? { label: `Open ${title}`, group: 'Project', run: () => { window.open(`${github}/${repo}`, '_blank', 'noopener,noreferrer') } }
-      : { label: `Find ${title}`, group: 'Project', run: () => jump(`project-${index + 1}`) }),
+    ...projects.map((entry) => ({ label: `Open ${entry.title}`, group: 'Project', run: () => setProject(entry) })),
   ]
 
   return (
+    <LenisProvider paused={!!project || paletteOpen}>
       <div id="top" className="min-h-screen overflow-x-clip bg-canvas">
         <ScrollProgress />
-        <ReactiveCursor />
+        {!project && !paletteOpen && <ReactiveCursor />}
         <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-canvas focus:p-3">Skip to content</a>
         <header className="w-full border-b border-hairline">
           <div className={`${frame} flex min-h-15 items-stretch justify-between gap-2 pl-5 sm:pl-8 lg:pl-10`}>
@@ -246,7 +243,7 @@ function Portfolio() {
           <section aria-labelledby="hero-heading" className={`${frame} grid md:grid-cols-[7fr_5fr]`}>
             <div className="flex flex-col justify-center px-5 pt-10 pb-6 sm:px-8 md:pt-12 md:pb-8 lg:px-10">
               <p className={meta}>Index / Personal portfolio</p>
-              <h1 id="hero-heading" className="mt-5 text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.02] font-medium tracking-[-0.035em]">Shreyas<br />Guha Neogi</h1>
+              <h1 style={{ fontFamily: "\"Zen Kurenaido\"" }} id="hero-heading" className="mt-5 text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.02] font-medium tracking-[-0.035em] text-left">Shreyas<br />Guha Neogi</h1>
               <p className="mt-5 max-w-[62ch] text-base leading-relaxed text-muted sm:text-lg">
                 I build web systems and tools for developers. I study Computer Science &amp; Engineering at NSEC (MAKAUT), class of 2029, and represent C0DE — Developers Community.
               </p>
@@ -261,14 +258,14 @@ function Portfolio() {
             <Portrait />
           </section>
           <ProfileConsoleSlot active={tab} select={selectTab} openPalette={() => setPaletteOpen(true)} notes={notes} />
-          <SelectedWork />
+          <SelectedWork openProject={setProject} />
           <Experience />
         </main>
-        <footer id="contact" className="w-full border-t border-hairline pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
+        <footer className="w-full border-t border-hairline pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
           <div id="playgroundSlot" className="w-full border-b border-hairline">
             <div className={frame}><PlaygroundStrip notes={notes} /></div>
           </div>
-          <div className={`${frame} flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-3 sm:px-8 lg:px-10`}>
+          <div id="contact" className={`${frame} flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-3 sm:px-8 lg:px-10`}>
             <p className="font-mono text-sm text-muted">© {new Date().getFullYear()} Shreyas Guha Neogi</p>
             <div className="flex flex-wrap gap-x-5">
               <a href={linkedin} className={control}>Message on LinkedIn <ArrowUpRight size={14} strokeWidth={1.25} aria-hidden="true" /></a>
@@ -277,20 +274,20 @@ function Portfolio() {
           </div>
         </footer>
         <FloatingDock openPalette={() => setPaletteOpen(true)} notes={notes} toggleNotes={toggleNotes} />
-        <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} commands={commands} />
+        <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} commands={commands} blocked={!!project} />
+        <ProjectDrawer project={project} onClose={() => setProject(null)} />
         <div role="status" className="pointer-events-none fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-50 flex justify-center">
           {notice && <p className="border border-strong bg-elevated px-4 py-3 text-sm text-primary wrap-anywhere">{notice}</p>}
         </div>
       </div>
+    </LenisProvider>
   )
 }
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user" transition={{ ease: [0.22, 1, 0.36, 1] }}>
-      <LenisProvider>
-        <Portfolio />
-      </LenisProvider>
+      <Portfolio />
     </MotionConfig>
   )
 }

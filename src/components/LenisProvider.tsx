@@ -5,8 +5,9 @@ import Lenis from 'lenis'
 
 const excluded = '[data-lenis-prevent], [data-drawer], dialog, [role="dialog"], [aria-modal="true"]'
 
-export default function LenisProvider({ children }: { children: ReactNode }) {
+export default function LenisProvider({ children, paused }: { children: ReactNode; paused: boolean }) {
   useEffect(() => {
+    if (paused) return
     const preference = matchMedia('(prefers-reduced-motion: reduce)')
     let lenis: Lenis | undefined
 
@@ -48,7 +49,7 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
       preference.removeEventListener('change', sync)
       document.removeEventListener('click', followAnchor)
     }
-  }, [])
+  }, [paused])
 
   return children
 }

@@ -4,7 +4,7 @@ import { ArrowUpRight, Search, X } from 'lucide-react'
 
 export type PaletteCommand = { label: string; group: string; run: () => void }
 
-export default function CommandPalette({ open, setOpen, commands }: { open: boolean; setOpen: (value: boolean) => void; commands: PaletteCommand[] }) {
+export default function CommandPalette({ open, setOpen, commands, blocked }: { open: boolean; setOpen: (value: boolean) => void; commands: PaletteCommand[]; blocked: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
@@ -27,11 +27,11 @@ export default function CommandPalette({ open, setOpen, commands }: { open: bool
     function shortcut(event: KeyboardEvent) {
       if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k' || event.altKey || event.shiftKey || event.isComposing) return
       event.preventDefault()
-      if (!event.repeat) setOpen(!open)
+      if (!event.repeat && !blocked) setOpen(!open)
     }
     window.addEventListener('keydown', shortcut)
     return () => window.removeEventListener('keydown', shortcut)
-  }, [open, setOpen])
+  }, [open, setOpen, blocked])
 
   function close() {
     dialog.current?.close()

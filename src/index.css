@@ -55,6 +55,15 @@
   box-shadow: var(--glass-highlight);
 }
 
+@keyframes drawer-enter {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 .theme-reveal::view-transition {
   pointer-events: none;
 }
@@ -67,6 +76,11 @@
 }
 
 @layer base {
+  html {
+    scrollbar-gutter: stable;
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
   body {
     @apply bg-canvas font-sans text-primary;
   }
